@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBI — умная колонка, которая парит</title>
+<meta name="description" content="ORBI — левитирующая умная колонка-сфера с голосовым ассистентом «Орби», светом Aura Ring на 16 млн цветов и звуком Spatial 360. Предзаказ со скидкой 30%.">
+<meta name="theme-color" content="#F6FAFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ORBI — умная колонка, которая парит">
+<meta property="og:description" content="Умный дом начинается с парения. Левитация MagLev, голос «Орби», Aura Ring и Spatial 360.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Unbounded:wght@300..800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"ORBI","description":"Левитирующая умная колонка-сфера с голосовым ассистентом «Орби».","brand":{"@type":"Brand","name":"ORBI"},
+"offers":[{"@type":"Offer","name":"ORBI","price":"14990","priceCurrency":"RUB"},{"@type":"Offer","name":"ORBI Pro","price":"19990","priceCurrency":"RUB"},{"@type":"Offer","name":"ORBI Duo","price":"34990","priceCurrency":"RUB"}]}
+</script>
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#EAF6FF}
+@property --ring{syntax:'<color>';inherits:true;initial-value:#4DB2FF}
+@property --ring2{syntax:'<color>';inherits:true;initial-value:#A9DCFF}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#0B1A2E}
+@property --fg2{syntax:'<color>';inherits:true;initial-value:#4B5D75}
+
+:root{
+  --page:#F6FAFF; --ink:#0B1A2E; --ink-2:#4B5D75; --ink-3:#8796AA;
+  --sky:#4DB2FF; --sky-2:#8FD0FF; --sky-3:#D6EEFF; --deep:#1C6FD6;
+  --glass:rgba(255,255,255,.62); --glass-b:rgba(255,255,255,.95);
+  --line:rgba(11,26,46,.08);
+  --shadow:0 30px 80px -30px rgba(28,111,214,.28),0 8px 24px -12px rgba(11,26,46,.10);
+  --r:28px; --ease:cubic-bezier(.2,.8,.2,1);
+  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{font-family:var(--f-body);color:var(--ink);background:var(--page);line-height:1.55;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:10px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:12px;z-index:400;background:#fff;padding:10px 16px;border-radius:12px}
+.skip:focus{left:16px}
+.container{width:min(1200px,100% - 40px);margin-inline:auto}
+section{position:relative}
+.section{padding:clamp(90px,12vw,160px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(77,178,255,.18),0 0 14px var(--sky)}
+.h2{font-family:var(--f-display);font-weight:600;font-size:clamp(32px,5vw,68px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 22px}
+.h2 em{font-style:normal;background:linear-gradient(100deg,var(--deep),var(--sky) 60%,#8FD0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:560px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:-.01em;transition:box-shadow .35s,background .35s;will-change:transform;white-space:nowrap}
+.btn span{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
+.btn--primary{color:#fff;background:linear-gradient(135deg,#62BEFF,#1C6FD6);box-shadow:0 14px 40px -10px rgba(28,111,214,.6),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn--primary:hover{box-shadow:0 22px 56px -10px rgba(28,111,214,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn--ghost{background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.btn--ghost:hover{background:#fff}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;width:min(1200px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;transition:transform .55s var(--ease)}
+.nav.is-hidden{transform:translate(-50%,-150%)}
+.logo{font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.logo i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9AD6FF 55%,#2F86E0);box-shadow:0 0 14px rgba(77,178,255,.8)}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{display:block;padding:10px 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-2);transition:background .25s,color .25s}
+.nav ul a:hover{background:rgba(77,178,255,.12);color:var(--ink)}
+.nav .btn{height:44px;padding:0 20px;font-size:14px}
+@media(max-width:1020px){.nav ul{display:none}}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang{position:relative;display:flex;padding:4px;border-radius:999px;background:rgba(11,26,46,.06);border:1px solid rgba(255,255,255,.8)}
+.lang button{position:relative;z-index:1;width:44px;height:36px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);transition:color .35s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{color:#fff}
+.lang__pill{position:absolute;top:4px;left:4px;width:44px;height:36px;border-radius:999px;background:linear-gradient(135deg,#62BEFF,#1C6FD6);box-shadow:0 8px 20px -8px rgba(28,111,214,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .55s cubic-bezier(.5,1.6,.4,1)}
+html[lang="en"] .lang__pill{transform:translateX(44px)}
+html:not(.js) .lang{display:none}
+@media(max-width:420px){.nav-cta{display:none}}
+
+/* ---------- device (CSS orb) ---------- */
+.device{--s:280px;position:relative;width:calc(var(--s)*1.1);display:flex;flex-direction:column;align-items:center}
+.orb{--s:280px;position:relative;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 34% 27%,#fff 0 7%,#F4FAFF 20%,#D3ECFF 44%,#93D1FF 68%,#55AEF3 86%,#3B8DDF 100%);
+  box-shadow:inset -18px -26px 50px rgba(28,111,214,.32),inset 14px 16px 40px rgba(255,255,255,.95),0 40px 80px -24px rgba(77,178,255,.6),0 0 110px rgba(143,208,255,.45);
+  animation:float 6s ease-in-out infinite}
+.device .orb{--s:inherit}
+.orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(190,230,255,.55),rgba(255,214,240,.35),rgba(255,255,255,0) 60%);mix-blend-mode:soft-light;animation:spin 12s linear infinite}
+.orb::after{content:'';position:absolute;left:16%;top:9%;width:36%;height:26%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-24deg)}
+.orb .tint{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 108%,var(--ring,#4DB2FF),transparent 62%);opacity:.55;transition:opacity .4s}
+.device__gap{position:relative;height:calc(var(--s)*.16);width:100%}
+.device__shadow{position:absolute;left:50%;bottom:-2px;width:calc(var(--s)*.55);height:calc(var(--s)*.08);margin-left:calc(var(--s)*-.275);border-radius:50%;background:radial-gradient(ellipse,rgba(20,70,140,.32),rgba(20,70,140,0) 70%);animation:shadow 6s ease-in-out infinite;z-index:2}
+.device__base{position:relative;width:calc(var(--s)*1.02);height:calc(var(--s)*.2);border-radius:50%/42%;background:linear-gradient(180deg,#FFFFFF 0%,#EEF4FA 48%,#D7E3EF 100%);box-shadow:0 26px 40px -16px rgba(11,26,46,.28),inset 0 -6px 12px rgba(11,26,46,.06)}
+.device__base::before{content:'';position:absolute;left:3%;right:3%;top:2%;height:56%;border-radius:50%;background:linear-gradient(180deg,#fff,#F1F6FB)}
+.device__ring{position:absolute;left:14%;right:14%;top:9%;height:38%;border-radius:50%;border:3px solid var(--ring,#4DB2FF);box-shadow:0 0 16px var(--ring,#4DB2FF),inset 0 0 10px var(--ring,#4DB2FF);transition:border-color .4s,box-shadow .4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--s)*-.05))}}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.6}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- hero ---------- */
+#hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden;
+  background:radial-gradient(55% 60% at 72% 45%,rgba(143,208,255,.5),transparent 70%),radial-gradient(40% 40% at 8% 92%,rgba(214,238,255,.95),transparent 70%),linear-gradient(180deg,#FBFDFF,var(--page))}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px}
+.hero-title{font-family:var(--f-display);font-weight:700;font-size:clamp(42px,6.6vw,100px);line-height:1;letter-spacing:-.045em;margin:22px 0 26px}
+.hero-title .line{display:block}
+.hero-title .line--brand{color:var(--deep);text-shadow:0 10px 40px rgba(77,178,255,.45)}
+.word{display:inline-block;white-space:nowrap}
+.char{display:inline-block;will-change:transform}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-visual{position:relative;height:min(78vh,720px);display:grid;place-items:center}
+.hero-visual canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+.webgl-ready .hero-visual canvas{opacity:1}
+.hero-visual .device{--s:clamp(200px,24vw,330px);transition:opacity .8s}
+.webgl-ready .hero-visual .device{opacity:0}
+.hero-halo{position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(143,208,255,.55),rgba(143,208,255,0) 65%)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(18px,3vw,40px);margin-top:54px}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(22px,2.3vw,32px);font-weight:600;letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--ink-3);font-weight:600}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1;height:340px}
+  .hero-stats{grid-template-columns:repeat(2,auto)}
+}
+
+/* ---------- problem ---------- */
+#problem{background:linear-gradient(180deg,var(--page),#EEF4FB)}
+.crack-stage{position:relative;padding:110px 0;display:grid;justify-items:center;gap:60px}
+.panel-wrap{position:relative;width:min(920px,100% - 40px)}
+.problem-panel{padding:clamp(28px,5vw,64px);background:linear-gradient(160deg,#FFFFFF,#EDF2F8);border:1px solid #fff;border-radius:36px;box-shadow:var(--shadow)}
+.problem-panel .h2{font-size:clamp(30px,4.2vw,56px)}
+.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px;list-style:none}
+.pains li{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:18px;background:rgba(11,26,46,.045);font-weight:700;color:var(--ink-2)}
+.pains li::before{content:'×';display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:rgba(226,91,106,.12);color:#D84B5E;font-weight:800}
+.shards{position:absolute;inset:0;display:none;pointer-events:none}
+.shard{position:absolute;inset:0;will-change:transform}
+.shard>.problem-panel{height:100%}
+.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cracks path{fill:none;stroke:rgba(11,26,46,.55);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.cracks path.hl{stroke:rgba(255,255,255,.95);stroke-width:3}
+.solution{text-align:center;display:grid;justify-items:center;gap:8px;padding:0 20px}
+.solution .device{--s:200px;margin-bottom:18px}
+.anim-desk .crack-stage{height:100vh;padding:0;align-content:center}
+.anim-desk .solution{position:absolute;inset:0;align-content:center}
+@media(max-width:700px){.pains{grid-template-columns:1fr}}
+
+/* ---------- levitation ---------- */
+#levitation{background:linear-gradient(180deg,#EEF4FB,#EAF5FF)}
+.hscroll{position:relative;overflow:hidden}
+.hscroll-track{display:grid;gap:22px;padding:100px 20px;max-width:1240px;margin:0 auto}
+.lev-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:clamp(26px,4vw,52px);min-height:480px}
+.lev-intro{display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.step-n{font-family:var(--f-display);font-size:15px;font-weight:600;color:var(--sky);letter-spacing:.1em}
+.lev-panel h3{font-family:var(--f-display);font-size:clamp(26px,3vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:14px 0 16px}
+.lev-panel p{color:var(--ink-2)}
+.lev-viz{position:relative;height:380px;display:grid;place-items:center}
+.lev-viz .device{--s:170px}
+.lev-field{position:absolute;left:50%;bottom:24px;width:340px;height:240px;margin-left:-170px;overflow:visible}
+.lev-field path{fill:none;stroke:var(--sky);stroke-width:1.6;stroke-dasharray:6 8;opacity:.7;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-56}}
+.sensor{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(77,178,255,.6);animation:ping 1.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(77,178,255,.6)}100%{box-shadow:0 0 0 16px rgba(77,178,255,0)}}
+.readout{position:absolute;top:24px;right:12px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:var(--shadow);font-family:var(--f-display);font-size:14px;font-weight:600}
+.readout small{display:block;font-family:var(--f-body);font-size:11px;color:var(--ink-3);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gap-measure{position:absolute;left:calc(100% + 6px);top:0;bottom:0;width:70px;display:flex;align-items:center;gap:8px}
+.gap-measure::before{content:'';width:12px;align-self:stretch;border:1.5px solid var(--deep);border-left:0}
+.gap-measure b{font-family:var(--f-display);font-size:15px;color:var(--deep);white-space:nowrap}
+.hprogress{display:none}
+.anim-desk .hscroll{height:100vh;display:flex;align-items:center}
+.anim-desk .hscroll-track{display:flex;flex-wrap:nowrap;gap:32px;padding:0 6vw;width:max-content;max-width:none;margin:0}
+.anim-desk .lev-panel{width:min(78vw,1000px);height:min(70vh,600px);flex:none}
+.anim-desk .lev-intro{width:min(40vw,540px);flex:none}
+.anim-desk .hprogress{display:block;position:absolute;left:6vw;right:6vw;bottom:7vh;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.hprogress i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--deep));transform-origin:left;transform:scaleX(0)}
+@media(max-width:860px){.lev-panel{grid-template-columns:1fr}.lev-viz{height:320px}}
+
+/* ---------- voice ---------- */
+#voice{background:radial-gradient(50% 50% at 75% 50%,rgba(143,208,255,.35),transparent 70%),#F7FBFF}
+.voice-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center}
+.emotions{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;list-style:none}
+.emo{padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink-2);transition:background .35s,color .35s,box-shadow .35s,transform .35s}
+.emo.is-active{background:var(--sky);color:#fff;border-color:transparent;box-shadow:0 10px 26px -8px var(--sky);transform:translateY(-2px)}
+.voice-card{padding:clamp(20px,3vw,30px);display:grid;gap:18px}
+.scenarios{display:flex;gap:6px;padding:5px;background:rgba(11,26,46,.05);border-radius:999px}
+.scn{flex:1;padding:11px 8px;border-radius:999px;font-size:14px;font-weight:800;color:var(--ink-2);transition:background .3s,color .3s,box-shadow .3s}
+.scn[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 4px 14px -6px rgba(11,26,46,.25)}
+.voice-stage{position:relative;height:240px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(180deg,rgba(214,238,255,.5),rgba(255,255,255,.4))}
+.voice-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.voice-orb{position:relative;z-index:1;transition:transform .1s linear}
+.voice-orb .orb{--s:120px}
+.is-whisper .voice-orb .orb{filter:saturate(.7) brightness(1.05)}
+.voice-status{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-3)}
+.voice-status::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sky);animation:ping 1.4s ease-out infinite}
+.emo-tag{margin-left:auto;color:var(--deep)}
+.transcript{min-height:128px;display:grid;gap:10px;align-content:start}
+.bubble{padding:12px 16px;border-radius:18px;font-size:15px;max-width:88%}
+.bubble:empty{display:none}
+.bubble--user{justify-self:end;background:rgba(11,26,46,.06);border-bottom-right-radius:6px}
+.bubble--orbi{background:linear-gradient(135deg,#E3F3FF,#fff);border:1px solid #CFE9FF;border-bottom-left-radius:6px}
+.is-whisper .bubble{font-style:italic}
+.say-btn{width:100%}
+@media(max-width:900px){.voice-grid{grid-template-columns:1fr}}
+
+/* ---------- aura ---------- */
+#aura{--bg:#EAF6FF;--ring:#4DB2FF;--ring2:#A9DCFF;--fg:#0B1A2E;--fg2:#4B5D75;background:var(--bg);color:var(--fg);overflow:hidden}
+html:not(.anim-desk):not(.anim-mob) #aura{transition:--bg .9s,--ring .9s,--ring2 .9s,--fg .9s,--fg2 .9s}
+#aura .lead,#aura .aura-state p{color:var(--fg2)}
+#aura .h2 em{background:linear-gradient(100deg,var(--ring),var(--ring2));-webkit-background-clip:text;background-clip:text}
+#aura .eyebrow{color:var(--ring)}
+.aura-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:110px 0}
+.aura-stage{position:relative;height:min(70vh,560px);display:grid;place-items:center}
+.aura-ring{position:absolute;width:min(470px,90%);aspect-ratio:1;border-radius:50%;border:5px solid var(--ring);box-shadow:0 0 40px var(--ring),0 0 120px var(--ring2),inset 0 0 40px var(--ring2)}
+.aura-ring::before{content:'';position:absolute;inset:-26px;border-radius:50%;border:1px dashed var(--ring2);opacity:.8}
+.aura-stage .device{--s:190px}
+.aura-time{font-family:var(--f-display);font-size:clamp(56px,7vw,104px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.aura-state h3{font-family:var(--f-display);font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.02em;margin:12px 0 8px}
+.aura-state .tag{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--ring);color:var(--ring);font-size:13px;font-weight:800}
+.aura-states{margin-top:30px}
+.aura-state{padding:36px 0;border-top:1px solid rgba(127,140,160,.25);min-height:46vh}
+.aura-dots{display:none;gap:10px;margin-top:28px}
+.aura-dots i{width:34px;height:4px;border-radius:4px;background:var(--fg2);opacity:.25;transition:opacity .3s,background .3s}
+.aura-dots i.on{opacity:1;background:var(--ring)}
+.anim-desk .aura-inner{height:100vh;padding:0}
+.anim-desk .aura-states{position:relative;height:260px}
+.anim-desk .aura-state{position:absolute;inset:0;border:0;padding:0;min-height:0}
+.anim-desk .aura-dots{display:flex}
+@media(max-width:900px){
+  .aura-inner{grid-template-columns:1fr;gap:0}
+  .aura-stage{position:sticky;top:70px;height:330px;z-index:0}
+  .aura-copy{position:relative;z-index:1}
+  .aura-stage .device{--s:140px}
+  .aura-ring{width:280px}
+}
+
+/* ---------- sound ---------- */
+#sound{background:#F7FBFF}
+.sound-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.spk-list{list-style:none;display:grid;gap:10px;margin-top:28px}
+.spk-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:800;text-align:left;transition:border-color .3s,box-shadow .3s,transform .3s}
+.spk-btn small{font-weight:600;color:var(--ink-3);font-size:13px}
+.spk-btn.is-active{border-color:var(--sky);box-shadow:0 12px 30px -14px var(--sky);transform:translateX(6px)}
+.sound-facts{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.sound-facts b{display:block;font-family:var(--f-display);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.sound-facts span{font-size:13px;color:var(--ink-3);font-weight:700}
+.sound-stage{position:relative;height:520px;display:grid;place-items:center}
+.wave{position:absolute;width:230px;height:230px;border-radius:50%;border:1.5px solid rgba(77,178,255,.55);animation:wave 4s linear infinite}
+.wave:nth-child(2){animation-delay:1s}.wave:nth-child(3){animation-delay:2s}.wave:nth-child(4){animation-delay:3s}
+@keyframes wave{from{transform:scale(.95);opacity:.9}to{transform:scale(2.3);opacity:0}}
+.beam{position:absolute;left:50%;top:50%;width:300px;height:230px;margin-top:-115px;transform-origin:0 50%;transform:rotate(var(--a,0deg));background:linear-gradient(90deg,rgba(77,178,255,.5),rgba(77,178,255,0));clip-path:polygon(0 46%,100% 0,100% 100%,0 54%);opacity:0;transition:opacity .4s,transform .6s var(--ease);pointer-events:none}
+.sound-stage.has-active .beam{opacity:1}
+.sound-orb{position:relative;width:230px;height:230px;z-index:1}
+.sound-orb .orb{--s:230px}
+.spk{position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid var(--sky-2);transition:transform .35s var(--ease),background .35s,box-shadow .35s;z-index:2}
+.spk--back{width:18px;height:18px;margin:-9px 0 0 -9px;opacity:.75}
+.spk.is-active{background:var(--sky);border-color:#fff;transform:scale(1.3);box-shadow:0 0 0 8px rgba(77,178,255,.22),0 0 30px var(--sky);opacity:1}
+@media(max-width:900px){.sound-grid{grid-template-columns:1fr}.sound-stage{height:420px;order:-1}}
+
+/* ---------- silence ---------- */
+#silence{--dim:0;background:#EEF4FA;overflow:hidden}
+#silence::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#D3DEEA,#C6D3E2);opacity:calc(var(--dim)*.9);pointer-events:none}
+.silence-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.silence-stage{position:relative;height:540px;display:grid;place-items:center}
+.silence-canvas{position:absolute;inset:0;width:100%;height:100%}
+.silence-stage .orb{--s:150px;z-index:1}
+.noise-tag{position:absolute;padding:8px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:800;color:var(--ink-2);box-shadow:0 10px 30px -12px rgba(11,26,46,.3);white-space:nowrap;z-index:2}
+.db{display:flex;align-items:baseline;gap:12px;margin-top:30px}
+.db b{font-family:var(--f-display);font-size:clamp(56px,7vw,96px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.db span{font-weight:700;color:var(--ink-3)}
+@media(max-width:900px){.silence-grid{grid-template-columns:1fr}.silence-stage{height:400px}}
+
+/* ---------- privacy ---------- */
+#privacy{background:linear-gradient(180deg,#F7FBFF,#EDF5FF)}
+.privacy-card{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,4vw,60px);padding:clamp(26px,4vw,60px);align-items:center}
+.mic-ui{display:grid;justify-items:center;gap:26px;padding:20px}
+.mic-ui .device{--s:150px}
+#privacy.mic-off{--ring:#FF5A6E}
+#privacy.mic-off .mic-ui .orb{filter:grayscale(1) brightness(.97)}
+#privacy.mic-off .mic-ui .orb .tint{opacity:.25}
+.mic-switch{position:relative;width:196px;height:92px;border-radius:999px;background:linear-gradient(180deg,#5BBBFF,#1C6FD6);box-shadow:inset 0 3px 10px rgba(11,26,46,.25),0 1px 0 #fff;transition:background .4s}
+.mic-switch .knob{position:absolute;top:8px;left:8px;width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#fff,#DCE6F0);box-shadow:0 8px 20px -6px rgba(11,26,46,.4);display:grid;place-items:center;transform:translateX(104px);transition:transform .6s cubic-bezier(.5,1.6,.4,1)}
+.mic-switch[aria-checked="false"]{background:linear-gradient(180deg,#E3E9F0,#F4F7FA)}
+.mic-switch[aria-checked="false"] .knob{transform:translateX(0)}
+.knob svg{width:30px;height:30px;color:var(--deep)}
+.mic-switch[aria-checked="false"] .knob svg{color:#E04A5F}
+.mic-switch .slash{opacity:0;transition:opacity .3s}
+.mic-switch[aria-checked="false"] .slash{opacity:1}
+.mic-status{font-weight:800;text-align:center;min-height:52px;max-width:300px}
+.mic-off .mic-status{color:#C93D52}
+.priv-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.priv-list li{padding:18px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid #fff}
+.priv-list b{display:block;margin-bottom:4px}
+.priv-list span{font-size:14px;color:var(--ink-2)}
+@media(max-width:900px){.privacy-card{grid-template-columns:1fr}.priv-list{grid-template-columns:1fr}}
+
+/* ---------- specs ---------- */
+#specs{background:#F7FBFF}
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.spec{position:relative;height:100%;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-radius:24px;background:linear-gradient(160deg,#fff,#F1F7FD);border:1px solid #fff;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .25s ease-out;overflow:hidden}
+.spec::after{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0%),rgba(143,208,255,.35),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.spec:hover::after{opacity:1}
+.spec .k{font-size:12px;color:var(--ink-3);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.spec .v{font-family:var(--f-display);font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.05;transform:translateZ(30px)}
+.spec .d{font-size:14px;color:var(--ink-2)}
+@media(max-width:980px){.specs-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.specs-grid{grid-template-columns:1fr}}
+
+/* ---------- pricing ---------- */
+#pricing{background:radial-gradient(50% 40% at 50% 0%,rgba(143,208,255,.4),transparent 70%),#F3F9FF}
+.billing{display:inline-flex;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);margin:8px 0 46px}
+.billing button{padding:11px 20px;border-radius:999px;font-weight:800;font-size:14px;color:var(--ink-2);transition:background .3s,color .3s}
+.billing button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pricing-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;text-align:left}
+.glider{position:absolute;left:0;top:0;width:0;height:0;border-radius:30px;background:linear-gradient(160deg,rgba(143,208,255,.35),rgba(28,111,214,.08));border:1.5px solid rgba(77,178,255,.6);box-shadow:0 30px 80px -30px rgba(28,111,214,.55);pointer-events:none;z-index:0;opacity:0}
+.plan{position:relative;z-index:1;padding:32px;border-radius:30px;background:rgba(255,255,255,.72);border:1px solid #fff;display:flex;flex-direction:column;gap:16px;transition:transform .6s var(--ease)}
+.plan.is-selected{transform:translateY(-10px)}
+html:not(.has-glider) .plan--featured{border:1.5px solid var(--sky);box-shadow:0 30px 80px -30px rgba(28,111,214,.5)}
+.plan-head{display:flex;justify-content:space-between;align-items:center}
+.plan h3{font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:-.02em}
+.badge{padding:6px 11px;border-radius:999px;background:var(--sky-3);color:var(--deep);font-size:12px;font-weight:800}
+.badge--hot{background:var(--deep);color:#fff}
+.plan .sub{color:var(--ink-2);font-size:15px;min-height:48px}
+.price{font-family:var(--f-display);font-size:clamp(36px,3.6vw,50px);font-weight:600;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px;line-height:1}
+.price__num{display:inline-flex;overflow:hidden;line-height:1}
+.digit{display:inline-block;height:1em;overflow:hidden}
+.digit__strip{display:block;transition:transform .9s cubic-bezier(.6,-.2,.2,1.25)}
+.digit__strip>span{display:block;height:1em;line-height:1em;text-align:center}
+.sep{display:inline-block;width:.22em}
+.price__cur{font-size:.55em;color:var(--ink-2)}
+.price__old{display:flex;gap:10px;align-items:center;color:var(--ink-3);font-size:15px;min-height:24px;transition:opacity .4s}
+.price__old.is-hidden{opacity:0}
+.price__old em{font-style:normal;padding:3px 8px;border-radius:999px;background:#FFE7EA;color:#D23C55;font-weight:800;font-size:12px}
+.plan ul{list-style:none;display:grid;gap:10px;margin:6px 0 10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li::before{content:'';flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--sky-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%231C6FD6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.plan .btn{width:100%}
+@media(max-width:980px){.pricing-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+
+/* ---------- reviews ---------- */
+#reviews{background:#F7FBFF;overflow:hidden}
+.marquee{overflow:hidden;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee__track{display:flex;width:max-content}
+.js .marquee__track{animation:marquee 60s linear infinite}
+.js .marquee--rev .marquee__track{animation-direction:reverse;animation-duration:70s}
+.marquee:hover .marquee__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+html:not(.js) .marquee{overflow-x:auto}
+.review{width:360px;flex:none;margin-right:18px;padding:24px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(11,26,46,.25)}
+.stars{color:var(--sky);letter-spacing:2px;font-size:15px}
+.review p{margin:12px 0 18px;font-size:15.5px}
+.who{display:flex;align-items:center;gap:12px;font-size:14px}
+.who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sky-2),var(--deep))}
+.who span{color:var(--ink-3);display:block;font-size:13px}
+.note{margin-top:22px;font-size:13px;color:var(--ink-3)}
+
+/* ---------- faq ---------- */
+#faq{background:linear-gradient(180deg,#F7FBFF,#EEF6FF)}
+.faq-list{max-width:860px;margin:46px auto 0}
+.faq{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 4px;font-weight:800;font-size:clamp(17px,1.6vw,21px);cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.plus{position:relative;flex:none;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);transition:transform .45s var(--ease),background .3s}
+.plus::before,.plus::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);border-radius:2px}
+.plus::after{transform:rotate(90deg)}
+html:not(.js) .faq[open] .plus,.faq.is-open .plus{transform:rotate(45deg);background:var(--sky-3)}
+.faq__body{overflow:hidden}
+.faq__body p{padding:0 4px 26px;color:var(--ink-2);max-width:720px}
+
+/* ---------- order ---------- */
+#order{background:radial-gradient(60% 50% at 50% 35%,rgba(143,208,255,.55),transparent 70%),#F3F9FF;overflow:hidden}
+.order-stage{position:relative;min-height:100vh;display:grid;place-items:center;justify-items:center;gap:30px;padding:110px 0}
+.order-orb{--s:220px;position:relative;z-index:0}
+.order-card{position:relative;z-index:2;width:min(640px,100% - 40px);padding:clamp(26px,4vw,48px);text-align:center}
+.order-card .h2{font-size:clamp(30px,4vw,54px)}
+.anim-desk .order-stage{height:100vh;min-height:0;padding:0}
+.anim-desk .order-orb{position:absolute;left:50%;top:50%;margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5)}
+.form{display:grid;gap:4px;text-align:left;margin-top:12px}
+.field{position:relative;margin-top:20px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--ink-3)}
+.field input{width:100%;border:0;background:transparent;font:inherit;font-size:18px;padding:10px 0 12px;border-bottom:1.5px solid rgba(11,26,46,.15);outline:none;color:var(--ink);border-radius:0}
+.field .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--sky),var(--deep));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.field input:focus~.bar{transform:scaleX(1)}
+.field input:focus~label,.field:focus-within label{color:var(--deep)}
+.models{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;border:0}
+.models legend{width:100%;font-size:13px;font-weight:800;color:var(--ink-3);margin-bottom:10px}
+.models label{position:relative}
+.models input{position:absolute;opacity:0;inset:0}
+.models span{display:block;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:14px;transition:all .3s;cursor:pointer}
+.models input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.models input:focus-visible+span{outline:2px solid var(--deep);outline-offset:2px}
+.form .btn{margin-top:28px;width:100%}
+.form-note{font-size:13px;color:var(--ink-3);text-align:center;margin-top:12px}
+.success{display:none;padding:20px 0}
+.is-sent .form{display:none}
+.is-sent .success{display:block}
+.success b{display:block;font-family:var(--f-display);font-size:28px;font-weight:600;margin-bottom:10px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
+
+/* ---------- footer ---------- */
+footer{padding:80px 0 34px;background:linear-gradient(180deg,#F3F9FF,#E1F0FF);overflow:hidden}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.footer-top p{max-width:360px;color:var(--ink-2)}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;list-style:none;font-weight:700;font-size:15px}
+.footer-links a:hover{color:var(--deep)}
+.footer-logo{width:100%;height:auto;margin-top:40px;overflow:visible}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:13px;color:var(--ink-3)}
+
+/* ---------- cursor & curtain ---------- */
+.cursor{position:fixed;left:0;top:0;pointer-events:none;z-index:300;display:none}
+.has-cursor .cursor{display:block}
+.has-cursor,.has-cursor *{cursor:none!important}
+.has-cursor input[type=text],.has-cursor input[type=email]{cursor:text!important}
+.cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--deep)}
+.cursor-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid rgba(28,111,214,.45);transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cursor-ring.is-hover{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(77,178,255,.12);border-color:rgba(77,178,255,.7)}
+.curtain{position:fixed;inset:0;z-index:250;background:radial-gradient(50% 50% at 50% 50%,#EAF6FF,#F9FCFF);display:none;place-items:center;align-content:center;gap:18px}
+.js .curtain{display:grid;animation:curtainSafe .7s 3.2s forwards}
+@keyframes curtainSafe{to{transform:translateY(-100%);visibility:hidden}}
+.curtain .orb{--s:70px}
+.curtain b{font-family:var(--f-display);font-size:20px;letter-spacing:.3em;font-weight:600;color:var(--deep);padding-left:.3em}
+
+/* ---------- mobile (< 900px): compact density ---------- */
+@media(max-width:899px){
+  .section{padding:48px 0}
+  .h2{margin:12px 0 14px}
+  .lead{font-size:16px}
+  #hero{padding:92px 0 40px}
+  .hero-visual{height:min(46vh,340px);height:min(46svh,340px)}
+  .hero-title{margin:14px 0 16px}
+  .cta-row{margin-top:22px;gap:10px}
+  .cta-row .btn{height:52px;padding:0 22px;font-size:15px}
+  .hero-stats{margin-top:28px;gap:14px 26px}
+  .crack-stage{padding:48px 0;gap:32px}
+  .problem-panel{padding:24px 20px;border-radius:28px}
+  .problem-panel .lead{font-size:15px}
+  .pains{grid-template-columns:1fr;gap:6px;margin-top:16px}
+  .pains li{padding:9px 12px;font-size:14px;line-height:1.3;gap:10px;border-radius:14px}
+  .pains li::before{width:20px;height:20px;font-size:13px}
+  .solution .device{--s:150px;margin-bottom:10px}
+  html:not(.anim-mob) .cracks{display:none}   /* static (reduced-motion) version: clean panel, no frozen cracks over text */
+  .hscroll-track{padding:48px 20px}
+  .lev-panel{padding:22px;min-height:0;gap:10px}
+  .lev-viz{height:240px}
+  .lev-viz .device{--s:120px}
+  .lev-viz .lev-field{width:280px;height:198px;margin-left:-140px;bottom:14px}
+  .lev-panel h3{font-size:23px;margin:8px 0 10px}
+  .lev-panel p{font-size:15px}
+  .emotions{margin-top:18px;gap:6px}
+  .emo{padding:7px 12px;font-size:13px}
+  .voice-stage{height:190px}
+  .aura-inner{padding:48px 0}
+  .aura-state{min-height:38vh;padding:24px 0}
+  .aura-time{font-size:48px}
+  .sound-stage{height:300px;overflow:hidden}
+  .sound-orb{width:170px;height:170px}
+  .sound-orb .orb{--s:170px}
+  .wave{width:170px;height:170px}
+  .beam{width:190px;height:150px;margin-top:-75px}
+  .spk-list{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .spk-list li:last-child{grid-column:1/-1}
+  .spk-btn{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;font-size:14px;border-radius:16px;line-height:1.3}
+  .spk-btn small{font-size:12px}
+  .spk-btn.is-active{transform:translateY(-3px)}
+  .sound-facts{gap:20px;margin-top:20px}
+  .sound-facts b{font-size:20px}
+  .silence-stage{height:300px}
+  .silence-stage .orb{--s:110px}
+  .noise-tag{font-size:12px;padding:6px 11px}
+  .db{margin-top:18px}
+  .privacy-card{padding:22px 18px;gap:20px}
+  .priv-list{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .priv-list li{padding:12px;border-radius:16px}
+  .priv-list b{font-size:14px;line-height:1.25}
+  .priv-list span{display:block;font-size:12.5px;line-height:1.4}
+  .mic-ui{gap:14px;padding:0}
+  .mic-ui .device{--s:110px}
+  .mic-switch{width:160px;height:76px}
+  .mic-switch .knob{width:60px;height:60px;transform:translateX(84px)}
+  .mic-switch[aria-checked="false"] .knob{transform:translateX(0)}
+  .specs-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .spec{padding:16px 14px;min-height:0;gap:8px;border-radius:18px}
+  .spec .k{font-size:10.5px}
+  .spec .v{font-size:20px}
+  .spec .d{font-size:12.5px;line-height:1.35}
+  .billing{margin:4px 0 14px}
+  .pricing-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;max-width:none;margin:0 -20px;padding:16px 20px 10px;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .pricing-grid::-webkit-scrollbar{display:none}
+  .plan{flex:0 0 82%;scroll-snap-align:center;padding:22px;gap:12px}
+  .plan .sub{min-height:0}
+  .plan-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+  .plan-dots button{width:8px;height:8px;padding:0;border-radius:8px;background:var(--ink-3);opacity:.35;transition:width .35s var(--ease),opacity .35s,background .35s}
+  .plan-dots button[aria-current="true"]{width:24px;opacity:1;background:var(--deep)}
+  .marquee{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;padding:6px 0;scrollbar-width:none;overscroll-behavior-x:contain}
+  .marquee::-webkit-scrollbar{display:none}
+  .js .marquee__track{animation:none;padding:0 8px 0 20px}
+  .review{width:min(300px,78vw);padding:18px;margin-right:12px;scroll-snap-align:start;scroll-margin-left:20px}
+  .review p{font-size:14.5px;margin:8px 0 12px}
+  .note{margin-top:14px}
+  .faq-list{margin-top:24px}
+  .faq summary{padding:18px 2px;font-size:16px}
+  .plus{width:32px;height:32px}
+  .order-stage{padding:64px 0;gap:8px;min-height:0}
+  .order-orb{--s:150px}
+  footer{padding:48px 0 28px}
+}
+
+/* ---------- mobile scenes (JS adds .lev-swipe / .anim-mob on touch & < 900px) ---------- */
+.lev-swipe .hscroll{overflow:visible}
+.lev-swipe .lev-intro{padding:48px 20px 14px}
+.lev-swipe .hscroll-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 16px;max-width:none;scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lev-swipe .hscroll-track::-webkit-scrollbar{display:none}
+.lev-swipe .lev-panel{flex:0 0 min(84%,440px);scroll-snap-align:center;grid-template-columns:1fr;align-content:start}
+.lev-swipe .lev-viz{order:-1}
+.lev-swipe .hprogress{display:block;position:relative;margin:4px 20px 48px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
+.anim-mob #problem{min-height:100vh;min-height:100lvh;overflow:hidden}
+.anim-mob .crack-stage{height:100vh;height:100svh;padding:64px 0 12px;align-content:center}
+.anim-mob .solution{position:absolute;inset:0;align-content:center}
+.anim-mob #aura{min-height:100vh;min-height:100lvh}
+.anim-mob .aura-inner{height:100vh;height:100svh;padding:68px 0 16px;display:flex;flex-direction:column;justify-content:center}
+.anim-mob .aura-stage{position:relative;top:auto;height:min(30vh,240px);height:min(30svh,240px);flex:none}
+.anim-mob .aura-ring{width:min(210px,58vw)}
+.anim-mob .aura-ring::before{inset:-14px}
+.anim-mob .aura-stage .device{--s:min(100px,26vw)}
+.anim-mob #aura .h2{font-size:27px;margin:8px 0}
+.anim-mob #aura .lead{font-size:14.5px}
+.anim-mob .aura-states{position:relative;height:138px;margin-top:12px}
+.anim-mob .aura-state{position:absolute;inset:0;border:0;padding:0;min-height:0}
+.anim-mob .aura-time{font-size:38px}
+.anim-mob .aura-state h3{font-size:18px;margin:6px 0 4px}
+.anim-mob .aura-state p{font-size:14px;line-height:1.45}
+.anim-mob .aura-dots{display:flex;margin-top:10px}
+@media(max-height:700px){.anim-mob #aura .lead{display:none}.anim-mob .aura-stage{height:min(32vh,230px);height:min(32svh,230px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .marquee__track{animation:none}
+  .marquee{overflow-x:auto}
+  .js .curtain{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<div class="curtain" aria-hidden="true"><div class="orb"></div><b>ORBI</b></div>
+<div class="cursor cursor-ring" aria-hidden="true"></div>
+<div class="cursor cursor-dot" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="nav glass">
+  <a href="#hero" class="logo" aria-label="ORBI — на главную"><i></i>ORBI</a>
+  <nav aria-label="Основная навигация">
+    <ul>
+      <li><a href="#levitation">Левитация</a></li>
+      <li><a href="#voice">Голос</a></li>
+      <li><a href="#aura">Свет</a></li>
+      <li><a href="#sound">Звук</a></li>
+      <li><a href="#privacy">Приватность</a></li>
+      <li><a href="#pricing">Тарифы</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <i class="lang__pill" aria-hidden="true"></i>
+      <button type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <a href="#pricing" class="btn btn--primary magnetic nav-cta" data-strength="0.25"><span>Предзаказ −30%</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section id="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-reveal">Умный дом начинается с парения</p>
+      <h1 class="hero-title">
+        <span class="line line--brand">ORBI.</span>
+        <span class="line">Умная колонка,</span>
+        <span class="line">которая парит</span>
+      </h1>
+      <p class="lead hero-reveal">Левитирующая сфера с голосовым ассистентом «Орби», светом на&nbsp;16&nbsp;млн оттенков и&nbsp;звуком во&nbsp;все стороны.</p>
+      <div class="cta-row hero-reveal">
+        <a href="#pricing" class="btn btn--primary magnetic"><span>Предзаказ −30% <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href="#levitation" class="btn btn--ghost magnetic" data-strength="0.2"><span>Как она парит</span></a>
+      </div>
+      <div class="hero-stats hero-reveal">
+        <div class="stat"><b><span data-count="15">15</span> мм</b><span>парение над базой</span></div>
+        <div class="stat"><b><span data-count="8">8</span></b><span>эмоций в голосе</span></div>
+        <div class="stat"><b><span data-count="360">360</span>°</b><span>пространственный звук</span></div>
+        <div class="stat"><b><span data-count="16">16</span> млн</b><span>цветов Aura Ring</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-cursor>
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="device" role="img" aria-label="Сфера ORBI парит над круглой базой со светящимся кольцом">
+        <div class="orb"></div>
+        <div class="device__gap"><div class="device__shadow"></div></div>
+        <div class="device__base"><div class="device__ring"></div></div>
+      </div>
+      <canvas id="orb-canvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROBLEM → SOLUTION -->
+<section id="problem" aria-labelledby="problem-title">
+  <div class="crack-stage">
+    <div class="panel-wrap">
+      <div class="problem-panel">
+        <p class="eyebrow">Проблема</p>
+        <h2 class="h2" id="problem-title">Колонки стали <em>скучными</em></h2>
+        <p class="lead">Шайба на полке, провод через всю комнату, звук в одну стену и микрофон, который слушает всегда.</p>
+        <ul class="pains">
+          <li>Звук бьёт в одну сторону</li>
+          <li>Провода и подставки</li>
+          <li>Микрофон не выключить по-настоящему</li>
+          <li>Ассистент говорит как автоответчик</li>
+        </ul>
+      </div>
+      <div class="shards" aria-hidden="true"></div>
+      <svg class="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" class="hl" d="M52 48 L40 0"/><path pathLength="1" d="M52 48 L40 0"/>
+        <path pathLength="1" class="hl" d="M52 48 L100 0"/><path pathLength="1" d="M52 48 L100 0"/>
+        <path pathLength="1" class="hl" d="M52 48 L100 45"/><path pathLength="1" d="M52 48 L100 45"/>
+        <path pathLength="1" class="hl" d="M52 48 L60 100"/><path pathLength="1" d="M52 48 L60 100"/>
+        <path pathLength="1" class="hl" d="M52 48 L0 100"/><path pathLength="1" d="M52 48 L0 100"/>
+        <path pathLength="1" class="hl" d="M52 48 L0 55"/><path pathLength="1" d="M52 48 L0 55"/>
+        <path pathLength="1" class="hl" d="M52 48 L0 0"/><path pathLength="1" d="M52 48 L0 0"/>
+      </svg>
+    </div>
+    <div class="solution">
+      <div class="device" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="device__gap"><div class="device__shadow"></div></div>
+        <div class="device__base"><div class="device__ring"></div></div>
+      </div>
+      <div class="sol-text">
+        <p class="eyebrow">Решение</p>
+        <h2 class="h2">ORBI <em>ломает шаблон</em></h2>
+        <p class="lead" style="margin-inline:auto">Сфера парит над базой без проводов, звучит на 360°, светится в такт дому и говорит с характером.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LEVITATION -->
+<section id="levitation" aria-labelledby="lev-title">
+  <div class="hscroll">
+    <div class="hscroll-track">
+      <div class="lev-intro">
+        <p class="eyebrow">Как работает левитация</p>
+        <h2 class="h2" id="lev-title">Магия, <em>которую можно объяснить</em></h2>
+        <p class="lead">Три шага от розетки до парения. Листай дальше →</p>
+      </div>
+
+      <article class="lev-panel glass">
+        <div class="lev-text">
+          <span class="step-n">ШАГ 01</span>
+          <h3>Магнитное поле</h3>
+          <p>В базе — кольцо электромагнитов и постоянный магнит. Вместе они создают поле, которое удерживает сферу весом 420&nbsp;г в воздухе.</p>
+        </div>
+        <div class="lev-viz" aria-hidden="true">
+          <svg class="lev-field" viewBox="0 0 340 240">
+            <path d="M170 220 C 60 220, 40 90, 170 70 C 300 90, 280 220, 170 220"/>
+            <path d="M170 220 C 20 230, 0 40, 170 20 C 340 40, 320 230, 170 220"/>
+            <path d="M170 220 C 100 215, 90 130, 170 120 C 250 130, 240 215, 170 220"/>
+          </svg>
+          <div class="device">
+            <div class="orb"></div>
+            <div class="device__gap"><div class="device__shadow"></div></div>
+            <div class="device__base"><div class="device__ring"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lev-panel glass">
+        <div class="lev-text">
+          <span class="step-n">ШАГ 02</span>
+          <h3>Стабилизация 1000 раз в&nbsp;секунду</h3>
+          <p>Датчики Холла следят за положением орба и подстраивают ток в катушках. Сфера не падает и не уплывает, даже если задеть её рукой.</p>
+        </div>
+        <div class="lev-viz" aria-hidden="true">
+          <div class="readout"><small>Коррекций</small><span class="ticker">1000</span><span class="per">/с</span></div>
+          <div class="device">
+            <div class="orb"></div>
+            <div class="device__gap"><div class="device__shadow"></div></div>
+            <div class="device__base">
+              <div class="device__ring"></div>
+              <i class="sensor" style="left:22%;top:30%"></i>
+              <i class="sensor" style="left:74%;top:30%;animation-delay:.3s"></i>
+              <i class="sensor" style="left:48%;top:12%;animation-delay:.6s"></i>
+              <i class="sensor" style="left:48%;top:46%;animation-delay:.9s"></i>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lev-panel glass">
+        <div class="lev-text">
+          <span class="step-n">ШАГ 03</span>
+          <h3>Парение на 15&nbsp;мм</h3>
+          <p>Орб висит в 15&nbsp;мм над базой и медленно вращается. Питание приходит по индукции — никаких проводов к сфере.</p>
+        </div>
+        <div class="lev-viz" aria-hidden="true">
+          <div class="device">
+            <div class="orb"></div>
+            <div class="device__gap"><div class="device__shadow"></div><div class="gap-measure"><b>15 мм</b></div></div>
+            <div class="device__base"><div class="device__ring"></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="hprogress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- 4. VOICE -->
+<section id="voice" class="section" aria-labelledby="voice-title">
+  <div class="container voice-grid">
+    <div>
+      <p class="eyebrow" data-reveal>Голос «Орби»</p>
+      <h2 class="h2" id="voice-title" data-reveal>Говорит <em>с характером</em>. Слышит шёпот.</h2>
+      <p class="lead" data-reveal>8 эмоций в голосе: Орби радуется хорошим новостям, сочувствует, когда ты устал, и переходит на шёпот, если шепчешь ты. Выбери сценарий и нажми кнопку.</p>
+      <ul class="emotions" data-reveal aria-label="Эмоции голоса">
+        <li class="emo" data-emo="Радость">Радость</li>
+        <li class="emo" data-emo="Спокойствие">Спокойствие</li>
+        <li class="emo" data-emo="Забота">Забота</li>
+        <li class="emo" data-emo="Удивление">Удивление</li>
+        <li class="emo" data-emo="Сочувствие">Сочувствие</li>
+        <li class="emo" data-emo="Воодушевление">Воодушевление</li>
+        <li class="emo" data-emo="Игривость">Игривость</li>
+        <li class="emo" data-emo="Серьёзность">Серьёзность</li>
+      </ul>
+    </div>
+    <div class="voice-card glass" data-reveal>
+      <div class="scenarios" role="group" aria-label="Сценарий демо">
+        <button class="scn" aria-pressed="true">Доброе утро</button>
+        <button class="scn" aria-pressed="false">Шёпотом</button>
+        <button class="scn" aria-pressed="false">Вечер кино</button>
+      </div>
+      <div class="voice-stage">
+        <canvas class="voice-wave" aria-hidden="true"></canvas>
+        <div class="voice-orb" aria-hidden="true"><div class="orb"></div></div>
+      </div>
+      <div class="voice-status"><span>Готов слушать</span><em class="emo-tag"></em></div>
+      <div class="transcript" aria-hidden="true">
+        <div class="bubble bubble--user"></div>
+        <div class="bubble bubble--orbi"></div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="voice-live"></p>
+      <button class="btn btn--primary say-btn magnetic" data-strength="0.12"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Скажи что-нибудь</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AURA RING -->
+<section id="aura" aria-labelledby="aura-title">
+  <div class="container aura-inner">
+    <div class="aura-stage" aria-hidden="true">
+      <div class="aura-ring"></div>
+      <div class="device">
+        <div class="orb"><span class="tint"></span></div>
+        <div class="device__gap"><div class="device__shadow"></div></div>
+        <div class="device__base"><div class="device__ring"></div></div>
+      </div>
+    </div>
+    <div class="aura-copy">
+      <p class="eyebrow">Aura Ring</p>
+      <h2 class="h2" id="aura-title">Свет, который <em>живёт вместе с домом</em></h2>
+      <p class="lead">Кольцо на 16 млн цветов меняется в течение дня. Листай и смотри, как ORBI проживает сутки.</p>
+      <div class="aura-states">
+        <article class="aura-state">
+          <div class="aura-time">07:00</div>
+          <h3>Утро · «Рассвет»</h3>
+          <p>Тёплый персиковый свет плавно разгорается за 15 минут до будильника.</p>
+        </article>
+        <article class="aura-state">
+          <div class="aura-time">13:00</div>
+          <h3>День · «Ясное небо»</h3>
+          <p>Чистый небесно-голубой: бодрит и мягко показывает статус уведомлений.</p>
+        </article>
+        <article class="aura-state">
+          <div class="aura-time">19:00</div>
+          <h3>Вечер · «Закат»</h3>
+          <p>Коралловый и розовый — спокойный переход к отдыху, яркость ниже.</p>
+        </article>
+        <article class="aura-state">
+          <div class="aura-time">23:00</div>
+          <h3>Ночь · «Ночник»</h3>
+          <p>Глубокий индиго на 3% яркости: не мешает спать, но видно дорогу.</p>
+        </article>
+      </div>
+      <div class="aura-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SPATIAL 360 -->
+<section id="sound" class="section" aria-labelledby="sound-title">
+  <div class="container sound-grid">
+    <div>
+      <p class="eyebrow" data-reveal>Spatial 360</p>
+      <h2 class="h2" id="sound-title" data-reveal>Звук <em>во все стороны</em></h2>
+      <p class="lead" data-reveal>Пять динамиков внутри сферы и алгоритм, который слышит комнату. Поставь ORBI в центр — и звук заполнит пространство равномерно. Наведи на динамик.</p>
+      <ul class="spk-list" data-reveal>
+        <li><button class="spk-btn" data-spk="0">Фронтальный левый <small>20 мм · широкополосный</small></button></li>
+        <li><button class="spk-btn" data-spk="1">Фронтальный правый <small>20 мм · широкополосный</small></button></li>
+        <li><button class="spk-btn" data-spk="2">Тыловой левый <small>20 мм · отражённый звук</small></button></li>
+        <li><button class="spk-btn" data-spk="3">Тыловой правый <small>20 мм · отражённый звук</small></button></li>
+        <li><button class="spk-btn" data-spk="4">Низкочастотный <small>50 мм · направлен в базу</small></button></li>
+      </ul>
+      <div class="sound-facts" data-reveal>
+        <div><b>40 Вт</b><span>мощность</span></div>
+        <div><b>45 Гц–20 кГц</b><span>диапазон</span></div>
+        <div><b>360°</b><span>покрытие</span></div>
+      </div>
+    </div>
+    <div class="sound-stage" aria-hidden="true">
+      <div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>
+      <div class="beam"></div>
+      <div class="sound-orb">
+        <div class="orb"></div>
+        <button class="spk" tabindex="-1" data-spk="0" style="--x:16%;--y:56%"></button>
+        <button class="spk" tabindex="-1" data-spk="1" style="--x:84%;--y:56%"></button>
+        <button class="spk spk--back" tabindex="-1" data-spk="2" style="--x:28%;--y:24%"></button>
+        <button class="spk spk--back" tabindex="-1" data-spk="3" style="--x:72%;--y:24%"></button>
+        <button class="spk" tabindex="-1" data-spk="4" style="--x:50%;--y:90%"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SPHERE OF SILENCE -->
+<section id="silence" class="section" aria-labelledby="silence-title">
+  <div class="container silence-grid">
+    <div class="silence-stage" aria-hidden="true">
+      <canvas class="silence-canvas"></canvas>
+      <div class="orb"></div>
+      <span class="noise-tag" style="left:4%;top:12%">Дрель за стеной</span>
+      <span class="noise-tag" style="right:2%;top:20%">Трафик</span>
+      <span class="noise-tag" style="left:0;top:64%">Пылесос</span>
+      <span class="noise-tag" style="right:6%;bottom:14%">Соседи</span>
+      <span class="noise-tag" style="left:30%;bottom:2%">Гул ноутбука</span>
+      <span class="noise-tag" style="left:38%;top:2%">Лай собаки</span>
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>Сфера тишины</p>
+      <h2 class="h2" id="silence-title" data-reveal>Кокон <em>из тишины</em></h2>
+      <p class="lead" data-reveal>Шесть микрофонов слушают фон, а ORBI гасит его в звонках и маскирует мягким шумом в комнате. Улица, ремонт за стеной, гул техники — уходят на второй план.</p>
+      <div class="db" data-reveal><b id="db">24</b><span>дБ вокруг тебя<br>вместо 68 дБ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PRIVACY -->
+<section id="privacy" class="section" aria-labelledby="privacy-title">
+  <div class="container">
+    <div class="privacy-card glass" data-reveal>
+      <div>
+        <p class="eyebrow">Приватность</p>
+        <h2 class="h2" id="privacy-title">Твой дом <em>слышит только тебя</em></h2>
+        <p class="lead">Физический тумблер разрывает цепь микрофонов — программно их не включить. А команды распознаются прямо в ORBI, без отправки в облако.</p>
+        <ul class="priv-list">
+          <li><b>Локальная обработка</b><span>Нейрочип распознаёт команды внутри орба.</span></li>
+          <li><b>Ничего лишнего в облаке</b><span>Записи голоса не хранятся и не уходят на серверы.</span></li>
+          <li><b>Честный индикатор</b><span>Кольцо всегда показывает, когда микрофон активен.</span></li>
+          <li><b>Удаление голосом</b><span>«Орби, забудь сегодняшний день» — и всё.</span></li>
+        </ul>
+      </div>
+      <div class="mic-ui">
+        <div class="device" aria-hidden="true">
+          <div class="orb"><span class="tint"></span></div>
+          <div class="device__gap"><div class="device__shadow"></div></div>
+          <div class="device__base"><div class="device__ring"></div></div>
+        </div>
+        <button class="mic-switch" role="switch" aria-checked="true" aria-label="Микрофон">
+          <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16" stroke-width="2.4"/></svg></span>
+        </button>
+        <p class="mic-status" aria-live="polite">Микрофон включён — Орби ждёт своё имя</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. SPECS -->
+<section id="specs" class="section" aria-labelledby="specs-title">
+  <div class="container">
+    <div class="center">
+      <p class="eyebrow" data-reveal>Характеристики</p>
+      <h2 class="h2" id="specs-title" data-reveal>Всё, что <em>внутри сферы</em></h2>
+    </div>
+    <div class="specs-grid">
+      <div data-reveal><div class="spec tilt"><span class="k">Сфера</span><span class="v">Ø 12 см</span><span class="d">420 г, перламутровый поликарбонат</span></div></div>
+      <div data-reveal="0.05"><div class="spec tilt"><span class="k">Парение</span><span class="v"><span data-count="15">15</span> мм</span><span class="d">MagLev, 1000 коррекций в секунду</span></div></div>
+      <div data-reveal="0.1"><div class="spec tilt"><span class="k">Звук</span><span class="v"><span data-count="5">5</span> динамиков</span><span class="d">Spatial 360, 40 Вт</span></div></div>
+      <div data-reveal="0.15"><div class="spec tilt"><span class="k">Частоты</span><span class="v">45 Гц–20 кГц</span><span class="d">Глубокий бас из базы</span></div></div>
+      <div data-reveal><div class="spec tilt"><span class="k">Свет</span><span class="v"><span data-count="16">16</span> млн</span><span class="d">цветов Aura Ring</span></div></div>
+      <div data-reveal="0.05"><div class="spec tilt"><span class="k">Микрофоны</span><span class="v"><span data-count="6">6</span> шт.</span><span class="d">Понимают шёпот, слышат до 8 м</span></div></div>
+      <div data-reveal="0.1"><div class="spec tilt"><span class="k">Связь</span><span class="v">Wi-Fi 6</span><span class="d">+ Bluetooth 5.3</span></div></div>
+      <div data-reveal="0.15"><div class="spec tilt"><span class="k">Умный дом</span><span class="v">Matter · Zigbee</span><span class="d">Встроенный хаб, шлюз не нужен</span></div></div>
+      <div data-reveal><div class="spec tilt"><span class="k">Процессор</span><span class="v">Нейрочип</span><span class="d">Локальное распознавание речи</span></div></div>
+      <div data-reveal="0.05"><div class="spec tilt"><span class="k">Голос</span><span class="v"><span data-count="8">8</span> эмоций</span><span class="d">Ассистент «Орби»</span></div></div>
+      <div data-reveal="0.1"><div class="spec tilt"><span class="k">Питание</span><span class="v">Индукция</span><span class="d">База 24 В, к сфере — без проводов</span></div></div>
+      <div data-reveal="0.15"><div class="spec tilt"><span class="k">Приватность</span><span class="v">Тумблер</span><span class="d">Физическое отключение микрофонов</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PRICING -->
+<section id="pricing" class="section" aria-labelledby="pricing-title">
+  <div class="container center">
+    <p class="eyebrow" data-reveal>Тарифы</p>
+    <h2 class="h2" id="pricing-title" data-reveal>Выбери <em>свой ORBI</em></h2>
+    <p class="lead" data-reveal>Скидка 30% на предзаказ: фиксируем цену сейчас, оплата — при отправке.</p>
+    <div class="billing" role="group" aria-label="Вариант цены" data-reveal>
+      <button data-mode="pre" aria-pressed="true">Предзаказ −30%</button>
+      <button data-mode="full" aria-pressed="false">Обычная цена</button>
+    </div>
+    <div class="pricing-grid">
+      <div class="glider" aria-hidden="true"></div>
+      <article class="plan" data-reveal>
+        <div class="plan-head"><h3>ORBI</h3><span class="badge">База</span></div>
+        <p class="sub">Левитирующая колонка с голосом «Орби» для одной комнаты.</p>
+        <div><p class="price"><span class="price__num" data-full="14990" data-pre="10493">10 493</span><span class="price__cur">₽</span></p>
+        <p class="price__old"><s>14 990 ₽</s><em>−30%</em></p></div>
+        <ul>
+          <li>Левитация MagLev 15 мм</li>
+          <li>Голос «Орби», 8 эмоций</li>
+          <li>Aura Ring, 16 млн цветов</li>
+          <li>Spatial 360, 5 динамиков</li>
+          <li>Тумблер микрофона</li>
+          <li>Matter + Wi-Fi 6</li>
+        </ul>
+        <a href="#order" class="btn btn--ghost" data-model="ORBI"><span>Выбрать ORBI</span></a>
+      </article>
+      <article class="plan plan--featured is-selected" data-reveal="0.08">
+        <div class="plan-head"><h3>ORBI Pro</h3><span class="badge badge--hot">Хит</span></div>
+        <p class="sub">Всё из ORBI плюс тишина, хаб Zigbee и премиальная отделка.</p>
+        <div><p class="price"><span class="price__num" data-full="19990" data-pre="13993">13 993</span><span class="price__cur">₽</span></p>
+        <p class="price__old"><s>19 990 ₽</s><em>−30%</em></p></div>
+        <ul>
+          <li>Всё из ORBI</li>
+          <li>Режим «Сфера тишины»</li>
+          <li>Встроенный хаб Zigbee 3.0</li>
+          <li>Отделка «Перламутр»</li>
+          <li>Гарантия 3 года</li>
+        </ul>
+        <a href="#order" class="btn btn--primary" data-model="ORBI Pro"><span>Выбрать Pro</span></a>
+      </article>
+      <article class="plan" data-reveal="0.16">
+        <div class="plan-head"><h3>ORBI Duo</h3><span class="badge">Выгодно</span></div>
+        <p class="sub">Две ORBI Pro для стереопары или звука по всему дому.</p>
+        <div><p class="price"><span class="price__num" data-full="34990" data-pre="24493">24 493</span><span class="price__cur">₽</span></p>
+        <p class="price__old"><s>34 990 ₽</s><em>−30%</em></p></div>
+        <ul>
+          <li>2 × ORBI Pro</li>
+          <li>Стереопара Spatial 720</li>
+          <li>Мультирум в один тап</li>
+          <li>Приоритетная доставка</li>
+          <li>Гарантия 3 года</li>
+        </ul>
+        <a href="#order" class="btn btn--ghost" data-model="ORBI Duo"><span>Выбрать Duo</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. REVIEWS -->
+<section id="reviews" class="section" aria-labelledby="reviews-title">
+  <div class="container center">
+    <p class="eyebrow" data-reveal>Отзывы</p>
+    <h2 class="h2" id="reviews-title" data-reveal>Первые, <em>кто попробовал</em></h2>
+  </div>
+  <div class="marquee">
+    <div class="marquee__track">
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Гости первым делом спрашивают: «Это что, магия?» Звук для такого размера — неожиданно плотный.</p><figcaption class="who"><i>А</i><div>Алина К.<span>Москва</span></div></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Шёпотом выключаю свет, когда сын засыпает. Орби отвечает тоже шёпотом — мелочь, но очень трогательно.</p><figcaption class="who"><i>Т</i><div>Тимур Р.<span>Казань</span></div></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Aura Ring утром плавно светлеет — будильник больше не нужен.</p><figcaption class="who"><i>М</i><div>Марина Л.<span>Санкт-Петербург</span></div></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Подключил к Zigbee-датчикам за 10 минут. Matter работает без танцев с бубном.</p><figcaption class="who"><i>Д</i><div>Денис О.<span>Екатеринбург</span></div></figcaption></figure>
+    </div>
+  </div>
+  <div class="marquee marquee--rev">
+    <div class="marquee__track">
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Тумблер микрофона — главная причина, почему я решилась на умную колонку.</p><figcaption class="who"><i>О</i><div>Ольга С.<span>Новосибирск</span></div></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Spatial 360 в центре комнаты — звук отовсюду. Смотрим кино без саундбара.</p><figcaption class="who"><i>А</i><div>Артём В.<span>Краснодар</span></div></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>«Сфера тишины» спасает созвоны: коллеги не слышат ремонт за стеной.</p><figcaption class="who"><i>К</i><div>Ксения Д.<span>Самара</span></div></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Боялся, что орб упадёт. Задеваю его рукой — он качнётся и возвращается на место.</p><figcaption class="who"><i>И</i><div>Игорь П.<span>Минск</span></div></figcaption></figure>
+    </div>
+  </div>
+  <p class="note center">* Отзывы — пример для макета, замените реальными.</p>
+</section>
+
+<!-- 12. FAQ -->
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="center">
+      <p class="eyebrow" data-reveal>FAQ</p>
+      <h2 class="h2" id="faq-title" data-reveal>Частые <em>вопросы</em></h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details class="faq"><summary>Что будет, если отключится электричество?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body"><p>База замечает падение напряжения и за пару секунд мягко опускает орб на подставку — ничего не падает и не бьётся. Когда питание вернётся, ORBI снова поднимется сам.</p></div></details>
+      <details class="faq"><summary>Не упадёт ли орб, если его задеть?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body"><p>Стабилизация корректирует положение 1000 раз в секунду: от лёгкого толчка орб качнётся и вернётся на место. Если снять его рукой, база это поймёт и отключит поле.</p></div></details>
+      <details class="faq"><summary>Работает ли ORBI без интернета?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body"><p>Да. Базовые команды, управление умным домом через Zigbee и Matter и все функции приватности работают локально. Интернет нужен для музыки, погоды и обновлений.</p></div></details>
+      <details class="faq"><summary>С какими устройствами совместим?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body"><p>Matter, Zigbee 3.0 и Wi-Fi 6: лампы, розетки, датчики, шторы и термостаты большинства брендов. ORBI сам работает как хаб, отдельный шлюз не нужен.</p></div></details>
+      <details class="faq"><summary>Когда придёт предзаказ?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body"><p>Первые партии отправим в марте 2027 года. Скидка 30% фиксируется в момент предзаказа, а оплата — при отправке.</p></div></details>
+      <details class="faq"><summary>Можно ли вернуть ORBI?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body"><p>Да, 30 дней на возврат без объяснения причин. Гарантия — 2 года, для ORBI Pro и Duo — 3 года.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 13. FINAL CTA -->
+<section id="order" aria-labelledby="order-title">
+  <div class="order-stage">
+    <div class="order-orb device" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="device__gap"><div class="device__shadow"></div></div>
+      <div class="device__base"><div class="device__ring"></div></div>
+    </div>
+    <div class="order-card glass">
+      <p class="eyebrow">Предзаказ</p>
+      <h2 class="h2" id="order-title">Готов к <em>парению</em>?</h2>
+      <p class="lead" style="margin-inline:auto">Оставь контакты — закрепим цену со скидкой 30% и напишем, когда ORBI будет готов к отправке.</p>
+      <form class="form" novalidate>
+        <div class="field"><label for="f-name">Имя</label><input id="f-name" type="text" name="name" autocomplete="name" required><span class="bar"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required><span class="bar"></span></div>
+        <fieldset class="models">
+          <legend>Модель</legend>
+          <label><input type="radio" name="model" value="ORBI"><span>ORBI</span></label>
+          <label><input type="radio" name="model" value="ORBI Pro" checked><span>ORBI Pro</span></label>
+          <label><input type="radio" name="model" value="ORBI Duo"><span>ORBI Duo</span></label>
+        </fieldset>
+        <button type="submit" class="btn btn--primary magnetic" data-strength="0.15"><span>Забронировать со скидкой</span></button>
+        <p class="form-note">Без оплаты сейчас. Отписаться — в один клик.</p>
+      </form>
+      <div class="success" tabindex="-1" role="status">
+        <b>Готово<span class="success-name"></span>!</b>
+        <p>Ты в списке предзаказа на <span class="success-model">ORBI Pro</span>. Напишем на почту, как только откроем отправку.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 14. FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <p>ORBI — умная колонка, которая парит. Умный дом начинается с парения.</p>
+      <ul class="footer-links">
+        <li><a href="#levitation">Левитация</a></li>
+        <li><a href="#voice">Голос</a></li>
+        <li><a href="#specs">Характеристики</a></li>
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <svg class="footer-logo" viewBox="0 0 1000 250" role="img" aria-label="ORBI">
+      <defs>
+        <filter id="liquid" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="noise"/>
+          <feDisplacementMap id="disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="footGrad" gradientUnits="userSpaceOnUse" cx="500" cy="125" r="420">
+          <stop offset="0" stop-color="#8FD0FF"/>
+          <stop offset=".45" stop-color="#4DB2FF"/>
+          <stop offset="1" stop-color="#1C6FD6"/>
+        </radialGradient>
+      </defs>
+      <text x="500" y="212" text-anchor="middle" font-family="Unbounded, system-ui, sans-serif" font-weight="800" font-size="250" letter-spacing="-8" fill="url(#footGrad)" filter="url(#liquid)">ORBI</text>
+    </svg>
+    <div class="footer-bottom"><span>© 2026 ORBI</span><span>Концепт-лендинг</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const html = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const wide = matchMedia('(min-width: 900px)').matches;
+  const isDesktop = fine && wide;
+  const hasGSAP = !!(window.gsap && window.ScrollTrigger);
+  const animDesk = hasGSAP && isDesktop && !reduced;
+  const anim = hasGSAP && !reduced;
+  const mob = !isDesktop;                       // phones / tablets / narrow windows
+  const animMob = hasGSAP && mob && !reduced;   // mobile versions of the scroll scenes
+  const narrow = matchMedia('(max-width: 899px)').matches;
+  const $ =(s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+  if (animDesk) html.classList.add('anim-desk');
+  if (anim) html.classList.add('anim');
+  if (animMob) {
+    html.classList.add('anim-mob');
+    ScrollTrigger.config({ ignoreMobileResize: true });   // no re-layout when the address bar hides
+  }
+
+  /* ---------- i18n: RU / EN ---------- */
+  const STR = {
+    ru: {
+      title: 'ORBI — умная колонка, которая парит',
+      desc: 'ORBI — левитирующая умная колонка-сфера с голосовым ассистентом «Орби», светом Aura Ring на 16 млн цветов и звуком Spatial 360. Предзаказ со скидкой 30%.',
+      ready: 'Готов слушать', listening: 'Слушаю…', whisperHear: 'Слышу шёпот…', thinking: 'Думаю…',
+      answering: 'Орби отвечает', answeringWhisper: 'Орби отвечает шёпотом', emotion: 'Эмоция: ', you: 'Ты',
+      micOn: 'Микрофон включён — Орби ждёт своё имя',
+      micOff: 'Микрофон физически отключён. Цепь разомкнута — программно не включить',
+      scenarios: [
+        { user: 'Орби, доброе утро!', reply: 'Доброе утро! За окном +4 °C и солнце. Включаю бодрый плейлист, открыть шторы?' },
+        { user: 'Орби… выключи свет, малыш уснул', reply: 'Тише-тише. Свет в детской выключен, громкость на минимуме. Спокойной ночи.' },
+        { user: 'Орби, давай кино', reply: 'Отличная идея! Приглушаю свет, Aura Ring — в тёплый янтарь, звук — в Spatial 360. Попкорн за тобой.' }
+      ]
+    },
+    en: {
+      title: 'ORBI — the smart speaker that floats',
+      desc: 'ORBI is a levitating smart speaker sphere with the “Orbi” voice assistant, a 16-million-color Aura Ring and Spatial 360 sound. Pre-order with 30% off.',
+      ready: 'Ready to listen', listening: 'Listening…', whisperHear: 'Hearing a whisper…', thinking: 'Thinking…',
+      answering: 'Orbi is answering', answeringWhisper: 'Orbi answers in a whisper', emotion: 'Emotion: ', you: 'You',
+      micOn: 'Microphone on — Orbi is waiting for its name',
+      micOff: 'Microphone physically off. The circuit is open — software can’t turn it on',
+      scenarios: [
+        { user: 'Orbi, good morning!', reply: 'Good morning! It’s +4 °C and sunny outside. Starting an upbeat playlist — shall I open the curtains?' },
+        { user: 'Orbi… lights off, the baby’s asleep', reply: 'Shh. The nursery lights are off and the volume is at minimum. Good night.' },
+        { user: 'Orbi, movie time', reply: 'Great idea! Dimming the lights, Aura Ring to warm amber, sound to Spatial 360. Popcorn’s on you.' }
+      ]
+    }
+  };
+  // [selector, English versions in DOM order]; Russian is read from the page itself
+  const I18N = [
+    ['.skip', ['Skip to content']],
+    ['.nav ul a', ['Levitation', 'Voice', 'Light', 'Sound', 'Privacy', 'Pricing', 'FAQ']],
+    ['.nav-cta > span', ['Pre-order −30%']],
+    ['.hero-copy .eyebrow', ['Smart home starts with levitation']],
+    ['.hero-title .line', ['ORBI.', 'The smart speaker', 'that floats']],
+    ['.hero-copy .lead', ['A levitating sphere with the “Orbi” voice assistant, 16&nbsp;million colors of light and sound in every direction.']],
+    ['.cta-row .btn > span', ['Pre-order −30% {svg}', 'How it floats']],
+    ['.stat', ['<b><span data-count="15">15</span> mm</b><span>above the base</span>', '<b><span data-count="8">8</span></b><span>voice emotions</span>',
+      '<b><span data-count="360">360</span>°</b><span>spatial sound</span>', '<b><span data-count="16">16</span> M</b><span>Aura Ring colors</span>']],
+    ['.problem-panel .eyebrow', ['The problem']],
+    ['.problem-panel .h2', ['Speakers got <em>boring</em>']],
+    ['.problem-panel .lead', ['A puck on a shelf, a cable across the room, sound aimed at one wall and a microphone that is always listening.']],
+    ['.pains li', ['Sound goes one way', 'Cables and stands', 'The mic never truly turns off', 'The assistant sounds like a voicemail']],
+    ['.sol-text .eyebrow', ['The solution']],
+    ['.sol-text .h2', ['ORBI <em>breaks the mold</em>']],
+    ['.sol-text .lead', ['A sphere that floats above its base with no wires, plays sound in 360°, glows in sync with your home and talks with character.']],
+    ['.lev-intro .eyebrow', ['How levitation works']],
+    ['.lev-intro .h2', ['Magic <em>you can explain</em>']],
+    ['.lev-intro .lead', ['Three steps from the socket to floating. Keep scrolling →']],
+    ['.step-n', ['STEP 01', 'STEP 02', 'STEP 03']],
+    ['.lev-panel h3', ['Magnetic field', 'Stabilized 1000 times a&nbsp;second', 'Floating at 15&nbsp;mm']],
+    ['.lev-text p', [
+      'The base holds a ring of electromagnets and a permanent magnet. Together they create a field that keeps the 420&nbsp;g sphere in the air.',
+      'Hall sensors track the orb’s position and adjust the current in the coils. It won’t fall or drift away, even if you brush it with your hand.',
+      'The orb hovers 15&nbsp;mm above the base and slowly spins. Power arrives by induction — no wires to the sphere.']],
+    ['.readout small', ['Corrections']], ['.readout .per', ['/s']], ['.gap-measure b', ['15 mm']],
+    ['#voice .eyebrow', ['The “Orbi” voice']],
+    ['#voice .h2', ['Talks <em>with character</em>. Hears a whisper.']],
+    ['#voice .lead', ['8 emotions in the voice: Orbi is happy about good news, sympathetic when you’re tired, and switches to a whisper when you whisper. Pick a scenario and press the button.']],
+    ['.emo', ['Joy', 'Calm', 'Care', 'Surprise', 'Sympathy', 'Excitement', 'Playfulness', 'Seriousness']],
+    ['.scn', ['Good morning', 'Whisper', 'Movie night']],
+    ['.say-btn > span', ['{svg}Say something']],
+    ['#aura .eyebrow', ['Aura Ring']],
+    ['#aura .h2', ['Light that <em>lives with your home</em>']],
+    ['#aura .lead', ['A 16-million-color ring that changes through the day. Scroll and watch ORBI live through a whole day.']],
+    ['.aura-state h3', ['Morning · “Sunrise”', 'Day · “Clear sky”', 'Evening · “Sunset”', 'Night · “Nightlight”']],
+    ['.aura-state p', ['Warm peach light gently brightens 15 minutes before your alarm.', 'Clean sky blue: energizing, and it quietly shows your notifications.',
+      'Coral and pink — a calm shift into rest at lower brightness.', 'Deep indigo at 3% brightness: it won’t keep you up, but you’ll see your way.']],
+    ['#sound .eyebrow', ['Spatial 360']],
+    ['#sound .h2', ['Sound <em>in every direction</em>']],
+    ['#sound .lead', ['Five drivers inside the sphere and an algorithm that listens to the room. Put ORBI in the center and the sound fills the space evenly. Hover over a driver.']],
+    ['.spk-btn', ['Front left <small>20 mm · full-range</small>', 'Front right <small>20 mm · full-range</small>', 'Rear left <small>20 mm · reflected sound</small>',
+      'Rear right <small>20 mm · reflected sound</small>', 'Woofer <small>50 mm · aimed into the base</small>']],
+    ['.sound-facts > div', ['<b>40 W</b><span>power</span>', '<b>45 Hz–20 kHz</b><span>range</span>', '<b>360°</b><span>coverage</span>']],
+    ['.noise-tag', ['Drilling next door', 'Traffic', 'Vacuum cleaner', 'Neighbors', 'Laptop hum', 'Barking dog']],
+    ['#silence .eyebrow', ['Sphere of Silence']],
+    ['#silence .h2', ['A cocoon <em>of silence</em>']],
+    ['#silence .lead', ['Six microphones listen to the background, and ORBI cancels it on calls and masks it with soft noise in the room. Street noise, renovation next door, the hum of appliances — all fade into the background.']],
+    ['.db span', ['dB around you<br>instead of 68 dB']],
+    ['#privacy .eyebrow', ['Privacy']],
+    ['#privacy .h2', ['Your home <em>hears only you</em>']],
+    ['#privacy .lead', ['A physical switch cuts the microphone circuit — software can’t turn it back on. And commands are recognized right inside ORBI, without going to the cloud.']],
+    ['.priv-list li', ['<b>On-device processing</b><span>A neural chip recognizes commands inside the orb.</span>',
+      '<b>Nothing extra in the cloud</b><span>Voice recordings are not stored or sent to servers.</span>',
+      '<b>Honest indicator</b><span>The ring always shows when the mic is active.</span>',
+      '<b>Delete by voice</b><span>“Orbi, forget today” — and it’s gone.</span>']],
+    ['#specs .eyebrow', ['Specs']],
+    ['#specs .h2', ['Everything <em>inside the sphere</em>']],
+    ['.spec .k', ['Sphere', 'Levitation', 'Sound', 'Frequencies', 'Light', 'Microphones', 'Connectivity', 'Smart home', 'Processor', 'Voice', 'Power', 'Privacy']],
+    ['.spec .v', ['Ø 12 cm', '<span data-count="15">15</span> mm', '<span data-count="5">5</span> drivers', '45 Hz–20 kHz', '<span data-count="16">16</span> M',
+      '<span data-count="6">6</span> mics', 'Wi-Fi 6', 'Matter · Zigbee', 'Neural chip', '<span data-count="8">8</span> emotions', 'Induction', 'Hard switch']],
+    ['.spec .d', ['420 g, pearl polycarbonate', 'MagLev, 1000 corrections per second', 'Spatial 360, 40 W', 'Deep bass from the base', 'Aura Ring colors',
+      'Understand a whisper, hear up to 8 m', '+ Bluetooth 5.3', 'Built-in hub, no gateway needed', 'On-device speech recognition', 'The “Orbi” assistant',
+      '24 V base, no wires to the sphere', 'Physical mic disconnect']],
+    ['#pricing .eyebrow', ['Pricing']],
+    ['#pricing .h2', ['Choose <em>your ORBI</em>']],
+    ['#pricing .lead', ['30% off pre-orders: lock in the price now, pay when it ships.']],
+    ['.billing button', ['Pre-order −30%', 'Regular price']],
+    ['.badge', ['Base', 'Best seller', 'Best value']],
+    ['.plan .sub', ['A levitating speaker with the “Orbi” voice for one room.', 'Everything in ORBI plus silence, a Zigbee hub and a premium finish.',
+      'Two ORBI Pro for a stereo pair or sound across the whole home.']],
+    ['.plan ul', [
+      '<li>MagLev levitation, 15 mm</li><li>“Orbi” voice, 8 emotions</li><li>Aura Ring, 16 million colors</li><li>Spatial 360, 5 drivers</li><li>Hardware mic switch</li><li>Matter + Wi-Fi 6</li>',
+      '<li>Everything in ORBI</li><li>“Sphere of Silence” mode</li><li>Built-in Zigbee 3.0 hub</li><li>“Pearl” finish</li><li>3-year warranty</li>',
+      '<li>2 × ORBI Pro</li><li>Spatial 720 stereo pair</li><li>One-tap multiroom</li><li>Priority shipping</li><li>3-year warranty</li>']],
+    ['.plan .btn > span', ['Choose ORBI', 'Choose Pro', 'Choose Duo']],
+    ['#reviews .eyebrow', ['Reviews']],
+    ['#reviews .h2', ['The first ones <em>to try it</em>']],
+    ['.marquee:not(.marquee--rev) .review p', [
+      'Guests always ask first: “Is that magic?” The sound is surprisingly rich for its size.',
+      'I whisper to turn off the lights when my son falls asleep. Orbi whispers back — a small thing, but so sweet.',
+      'Aura Ring slowly brightens in the morning — I don’t need an alarm anymore.',
+      'Hooked it up to my Zigbee sensors in 10 minutes. Matter just works, no hoops to jump through.']],
+    ['.marquee--rev .review p', [
+      'The mic switch is the main reason I finally got a smart speaker.',
+      'Spatial 360 in the middle of the room — sound from everywhere. We watch movies without a soundbar.',
+      '“Sphere of Silence” saves my calls: colleagues can’t hear the renovation next door.',
+      'I was afraid the orb would fall. I bump it with my hand — it wobbles and floats right back.']],
+    ['.marquee:not(.marquee--rev) .who', ['<i>A</i><div>Alina K.<span>Moscow</span></div>', '<i>T</i><div>Timur R.<span>Kazan</span></div>',
+      '<i>M</i><div>Marina L.<span>Saint Petersburg</span></div>', '<i>D</i><div>Denis O.<span>Yekaterinburg</span></div>']],
+    ['.marquee--rev .who', ['<i>O</i><div>Olga S.<span>Novosibirsk</span></div>', '<i>A</i><div>Artyom V.<span>Krasnodar</span></div>',
+      '<i>K</i><div>Ksenia D.<span>Samara</span></div>', '<i>I</i><div>Igor P.<span>Minsk</span></div>']],
+    ['#reviews .note', ['* Reviews are placeholders for the mockup — replace them with real ones.']],
+    ['#faq .eyebrow', ['FAQ']],
+    ['#faq .h2', ['Frequently asked <em>questions</em>']],
+    ['.faq summary', [
+      'What happens if the power goes out?<span class="plus" aria-hidden="true"></span>',
+      'Won’t the orb fall if I bump it?<span class="plus" aria-hidden="true"></span>',
+      'Does ORBI work without the internet?<span class="plus" aria-hidden="true"></span>',
+      'What devices does it work with?<span class="plus" aria-hidden="true"></span>',
+      'When will my pre-order arrive?<span class="plus" aria-hidden="true"></span>',
+      'Can I return ORBI?<span class="plus" aria-hidden="true"></span>']],
+    ['.faq__body p', [
+      'The base notices the voltage drop and gently lowers the orb onto its stand within a couple of seconds — nothing falls or breaks. When power returns, ORBI lifts itself back up.',
+      'Stabilization corrects its position 1000 times a second: a light bump makes the orb wobble and return. If you lift it off by hand, the base notices and switches the field off.',
+      'Yes. Basic commands, smart home control over Zigbee and Matter, and all privacy features work locally. The internet is only needed for music, weather and updates.',
+      'Matter, Zigbee 3.0 and Wi-Fi 6: lights, plugs, sensors, curtains and thermostats from most brands. ORBI works as a hub itself, no separate gateway needed.',
+      'The first batches ship in March 2027. The 30% discount is locked in when you pre-order, and you pay when it ships.',
+      'Yes — 30 days to return it, no questions asked. Warranty is 2 years, or 3 years for ORBI Pro and Duo.']],
+    ['#order .eyebrow', ['Pre-order']],
+    ['#order .h2', ['Ready to <em>float</em>?']],
+    ['#order .lead', ['Leave your details — we’ll lock in the 30% discount and email you when ORBI is ready to ship.']],
+    ['.field label', ['Name', 'Email']],
+    ['.models legend', ['Model']],
+    ['.form .btn > span', ['Reserve with the discount']],
+    ['.form-note', ['No payment now. Unsubscribe in one click.']],
+    ['.success b', ['Done<span class="success-name"></span>!']],
+    ['.success p', ['You’re on the pre-order list for <span class="success-model">ORBI Pro</span>. We’ll email you as soon as shipping opens.']],
+    ['.footer-top p', ['ORBI — the smart speaker that floats. Smart home starts with levitation.']],
+    ['.footer-links a', ['Levitation', 'Voice', 'Specs', 'Pricing', 'FAQ']],
+    ['.footer-bottom span', ['© 2026 ORBI', 'Concept landing page']]
+  ];
+  const I18N_ATTR = [
+    ['.logo', 'aria-label', 'ORBI — home'],
+    ['header nav', 'aria-label', 'Main navigation'],
+    ['.hero-visual .device', 'aria-label', 'The ORBI sphere floats above a round base with a glowing ring'],
+    ['.emotions', 'aria-label', 'Voice emotions'],
+    ['.scenarios', 'aria-label', 'Demo scenario'],
+    ['.mic-switch', 'aria-label', 'Microphone'],
+    ['.billing', 'aria-label', 'Price option'],
+    ['.stars', 'aria-label', '5 out of 5']
+  ];
+  // remember the Russian originals (before any cloning / splitting)
+  const i18nStore = I18N.map(([sel, en]) => {
+    const ru = $$(sel).map((el) => el.innerHTML);
+    if (ru.length !== en.length) console.warn('[i18n] count mismatch', sel, ru.length, en.length);
+    return { sel, ru, en: en.map((h, i) => h.replace('{svg}', ((ru[i] || '').match(/<svg[\s\S]*?<\/svg>/) || [''])[0])) };
+  });
+  const attrStore = I18N_ATTR.map(([sel, attr, en]) => ({ sel, attr, en, ru: ($(sel) || { getAttribute: () => '' }).getAttribute(attr) }));
+  const metaDesc = $('meta[name="description"]');
+  const i18nHooks = [];
+  let lang = 'ru';
+  const tr = (k) => STR[lang][k];
+
+  function detectLang() {
+    try { const saved = localStorage.getItem('orbi-lang'); if (saved === 'ru' || saved === 'en') return saved; } catch (e) {}
+    const l = (navigator.languages && navigator.languages[0]) || navigator.language || 'ru';
+    return /^en/i.test(l) ? 'en' : 'ru';
+  }
+  function applyLang(l) {
+    lang = l;
+    html.lang = l;
+    i18nStore.forEach(({ sel, ru, en }) => {
+      const src = l === 'en' ? en : ru, n = src.length;
+      if (!n) return;
+      $$(sel).forEach((el, i) => { el.innerHTML = src[i % n]; });   // i % n also covers cloned shards / marquee copies
+    });
+    attrStore.forEach(({ sel, attr, en, ru }) => $$(sel).forEach((el) => el.setAttribute(attr, l === 'en' ? en : ru)));
+    document.title = tr('title');
+    if (metaDesc) metaDesc.setAttribute('content', tr('desc'));
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    i18nHooks.forEach((fn) => fn());
+  }
+  const startLang = detectLang();
+  if (startLang !== 'ru') applyLang(startLang);
+
+  /* ---------- Lenis smooth scroll ---------- */
+  let lenis = null;
+  if (!reduced && window.Lenis) {
+    try {
+      lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      if (hasGSAP) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    } catch (e) { lenis = null; }
+  }
+
+  /* ---------- nav hide on scroll ---------- */
+  const nav = $('.nav');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-hidden', y > lastY && y > 400);
+    lastY = y;
+  }, { passive: true });
+
+  /* ---------- hero title split ---------- */
+  function splitChars(el) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    const chars = [];
+    words.forEach((w, i) => {
+      const ws = document.createElement('span');
+      ws.className = 'word';
+      for (const c of w) {
+        const cs = document.createElement('span');
+        cs.className = 'char';
+        cs.textContent = c;
+        ws.appendChild(cs);
+        chars.push(cs);
+      }
+      el.appendChild(ws);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return chars;
+  }
+  const heroTitle = $('.hero-title');
+  const heroChars = [];
+  if (anim && heroTitle) {
+    heroTitle.setAttribute('aria-label', heroTitle.textContent.replace(/\s+/g, ' ').trim());
+    $$('.line', heroTitle).forEach((l) => { l.setAttribute('aria-hidden', 'true'); heroChars.push(...splitChars(l)); });
+    gsap.set(heroChars, { yPercent: 115, rotate: 10, opacity: 0, transformOrigin: '0% 100%' });
+    gsap.set('.hero-reveal', { y: 30, opacity: 0 });
+  }
+  i18nHooks.push(() => {
+    if (!heroChars.length) return;
+    heroTitle.setAttribute('aria-label', heroTitle.textContent.replace(/\s+/g, ' ').trim());
+    heroChars.length = 0;
+    $$('.line', heroTitle).forEach((l) => { l.setAttribute('aria-hidden', 'true'); heroChars.push(...splitChars(l)); });
+    gsap.fromTo(heroChars, { yPercent: 115, rotate: 10, opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.025, delay: 0.35 });
+  });
+  function heroIntro(delay) {
+    if (!heroChars.length) return;
+    gsap.to(heroChars, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.03, delay });
+    gsap.to('.hero-reveal', { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.1, delay: delay + 0.45 });
+  }
+
+  /* ---------- curtain (intro + page transitions) ---------- */
+  const curtain = $('.curtain');
+  curtain.style.animation = 'none';
+  if (anim) {
+    let started = false;
+    const go = () => {
+      if (started) return; started = true;
+      gsap.to(curtain, { yPercent: -100, duration: 0.95, ease: 'power4.inOut', delay: 0.15, onComplete: () => { curtain.style.visibility = 'hidden'; } });
+      heroIntro(0.55);
+    };
+    if (document.readyState === 'complete') go();
+    else { window.addEventListener('load', go, { once: true }); setTimeout(go, 2200); }
+  } else {
+    curtain.style.display = 'none';
+  }
+
+  let orderST = null;
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const target = document.getElementById(id.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      if (a.dataset.model) {
+        const r = $(`.models input[value="${a.dataset.model}"]`);
+        if (r) r.checked = true;
+      }
+      const jump = () => {
+        let dest = target;
+        if (id === '#order' && orderST) dest = orderST.end;
+        if (lenis) lenis.scrollTo(dest, { immediate: true, force: true });
+        else if (typeof dest === 'number') window.scrollTo(0, dest);
+        else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        if (id === '#main') target.focus && target.focus();
+      };
+      if (anim) {
+        gsap.timeline()
+          .set(curtain, { visibility: 'visible', yPercent: 100 })
+          .to(curtain, { yPercent: 0, duration: 0.45, ease: 'power3.in' })
+          .add(jump)
+          .to(curtain, { yPercent: -100, duration: 0.6, ease: 'power3.out', delay: 0.12 })
+          .set(curtain, { visibility: 'hidden' });
+      } else jump();
+    });
+  });
+
+  /* ---------- cursor + magnetic ---------- */
+  if (isDesktop && anim) {
+    html.classList.add('has-cursor');
+    const dot = $('.cursor-dot'), ring = $('.cursor-ring');
+    const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' });
+    const dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
+    const rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' });
+    const ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
+    window.addEventListener('pointermove', (e) => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+    const hoverSel = 'a, button, summary, input, label, .tilt';
+    document.addEventListener('pointerover', (e) => { if (e.target.closest(hoverSel)) ring.classList.add('is-hover'); });
+    document.addEventListener('pointerout', (e) => { if (e.target.closest(hoverSel)) ring.classList.remove('is-hover'); });
+
+    $$('.magnetic').forEach((btn) => {
+      const inner = btn.querySelector('span');
+      const k = parseFloat(btn.dataset.strength) || 0.35;
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+        gsap.to(btn, { x: x * k, y: y * k, duration: 0.5, ease: 'power3.out' });
+        if (inner) gsap.to(inner, { x: x * k * 0.5, y: y * k * 0.5, duration: 0.5, ease: 'power3.out' });
+      });
+      btn.addEventListener('pointerleave', () => {
+        gsap.to([btn, inner].filter(Boolean), { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.35)' });
+      });
+    });
+
+    /* 3D tilt */
+    $$('.tilt').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 12}deg) rotateY(${(px - 0.5) * 14}deg)`;
+        card.style.setProperty('--gx', px * 100 + '%');
+        card.style.setProperty('--gy', py * 100 + '%');
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- 2. problem → solution ---------- */
+  if (animDesk) {
+    const sec = $('#problem');
+    const panel = $('.problem-panel', sec), shardsBox = $('.shards', sec), sol = $('.solution', sec);
+    const cracksSvg = $('.cracks', sec), cracks = $$('.cracks path', sec);
+    const C = [52, 48];
+    const polys = [
+      [[0, 0], [40, 0], C], [[40, 0], [100, 0], C], [[100, 0], [100, 45], C],
+      [[100, 45], [100, 100], [60, 100], C], [[60, 100], [0, 100], C], [[0, 100], [0, 55], C], [[0, 55], [0, 0], C]
+    ];
+    const shards = polys.map((p) => {
+      const s = document.createElement('div');
+      s.className = 'shard';
+      s.style.clipPath = 'polygon(' + p.map(([x, y]) => `${x}% ${y}%`).join(',') + ')';
+      const clone = panel.cloneNode(true);
+      clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      s.appendChild(clone);
+      shardsBox.appendChild(s);
+      const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cy = p.reduce((a, q) => a + q[1], 0) / p.length;
+      s.dataset.dx = cx - C[0]; s.dataset.dy = cy - C[1];
+      return s;
+    });
+    const dev = $('.device', sol), texts = $$('.sol-text > *', sol);
+    gsap.set(cracks, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(sol, { autoAlpha: 0 });
+    gsap.set(dev, { scale: 0.15, y: 80 });
+    gsap.set(texts, { y: 40, autoAlpha: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=180%', pin: true, scrub: 1 } })
+      .to(cracks, { strokeDashoffset: 0, duration: 0.3, stagger: 0.015, ease: 'power2.out' })
+      .to(panel, { x: 4, duration: 0.02, repeat: 5, yoyo: true, ease: 'none' }, '-=0.12')
+      .set(shardsBox, { display: 'block' })
+      .set([panel, cracksSvg], { autoAlpha: 0 })
+      .to(shards, {
+        x: (i) => +shards[i].dataset.dx * 15, y: (i) => +shards[i].dataset.dy * 15,
+        rotate: (i) => (i % 2 ? 1 : -1) * (18 + i * 7), scale: 0.85, autoAlpha: 0, duration: 0.45, ease: 'power2.in'
+      })
+      .set(sol, { autoAlpha: 1 }, '<0.08')
+      .to(dev, { scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.7)' }, '<')
+      .to(texts, { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.25 }, '-=0.18');
+  }
+  /* 2m. problem → solution, mobile: shorter pin, 5 shards */
+  if (animMob) {
+    const sec = $('#problem');
+    const panel = $('.problem-panel', sec), shardsBox = $('.shards', sec), sol = $('.solution', sec);
+    const cracksSvg = $('.cracks', sec);
+    const C = [52, 48];
+    // cracks that run to (100,0) and (0,100) are inside shards here — hide them
+    const all = $$('.cracks path', sec);
+    const cracks = all.filter((p) => { const d = p.getAttribute('d'); const keep = !/L100 0$|L0 100$/.test(d); if (!keep) p.style.display = 'none'; return keep; });
+    const polys = [
+      [[0, 0], [40, 0], C], [[40, 0], [100, 0], [100, 45], C], [[100, 45], [100, 100], [60, 100], C],
+      [[60, 100], [0, 100], [0, 55], C], [[0, 55], [0, 0], C]
+    ];
+    const shards = polys.map((p) => {
+      const s = document.createElement('div');
+      s.className = 'shard';
+      s.style.clipPath = 'polygon(' + p.map(([x, y]) => `${x}% ${y}%`).join(',') + ')';
+      const clone = panel.cloneNode(true);
+      clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      s.appendChild(clone);
+      shardsBox.appendChild(s);
+      const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cy = p.reduce((a, q) => a + q[1], 0) / p.length;
+      s.dataset.dx = cx - C[0]; s.dataset.dy = cy - C[1];
+      return s;
+    });
+    const dev = $('.device', sol), texts = $$('.sol-text > *', sol);
+    gsap.set(cracks, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(sol, { autoAlpha: 0 });
+    gsap.set(dev, { scale: 0.2, y: 60 });
+    gsap.set(texts, { y: 30, autoAlpha: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=120%', pin: true, scrub: 0.6, anticipatePin: 1 } })
+      .to(cracks, { strokeDashoffset: 0, duration: 0.3, stagger: 0.02, ease: 'power2.out' })
+      .to(panel, { x: 3, duration: 0.02, repeat: 5, yoyo: true, ease: 'none' }, '-=0.12')
+      .set(shardsBox, { display: 'block' })
+      .set([panel, cracksSvg], { autoAlpha: 0 })
+      .to(shards, {
+        x: (i) => +shards[i].dataset.dx * 9, y: (i) => +shards[i].dataset.dy * 11,
+        rotate: (i) => (i % 2 ? 1 : -1) * (16 + i * 6), scale: 0.85, autoAlpha: 0, duration: 0.45, ease: 'power2.in'
+      })
+      .set(sol, { autoAlpha: 1 }, '<0.08')
+      .to(dev, { scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.7)' }, '<')
+      .to(texts, { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.25 }, '-=0.18');
+  }
+
+  /* ---------- 3. levitation horizontal ---------- */
+  if (animDesk) {
+    const sec = $('#levitation'), wrap = $('.hscroll', sec), track = $('.hscroll-track', sec), bar = $('.hprogress i', sec);
+    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    const tween = gsap.to(track, {
+      x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: wrap, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+        onUpdate: (s) => gsap.set(bar, { scaleX: s.progress }) }
+    });
+    $$('.lev-panel', sec).forEach((p) => {
+      gsap.from(p.querySelectorAll('.lev-text > *'), { y: 50, autoAlpha: 0, stagger: 0.1, ease: 'power3.out',
+        scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left 80%', end: 'left 40%', scrub: true } });
+      gsap.from(p.querySelector('.lev-viz'), { scale: 0.8, autoAlpha: 0, ease: 'power3.out',
+        scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left 90%', end: 'left 45%', scrub: true } });
+    });
+  }
+  /* 3m. levitation, mobile: native swipe carousel + progress, panels animate in as they arrive */
+  if (mob) {
+    const sec = $('#levitation'), wrap = $('.hscroll', sec), track = $('.hscroll-track', sec), bar = $('.hprogress i', sec);
+    const intro = $('.lev-intro', sec);
+    if (intro) wrap.insertBefore(intro, track);   // heading above the carousel, not a slide
+    sec.classList.add('lev-swipe');
+    const setBar = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const p = max > 0 ? (track.scrollLeft + track.clientWidth) / track.scrollWidth : 1;
+      bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    };
+    track.addEventListener('scroll', setBar, { passive: true });
+    window.addEventListener('resize', setBar);
+    setBar();
+    if (animMob) {
+      $$('.lev-panel', sec).forEach((p) => {
+        const txt = p.querySelectorAll('.lev-text > *'), viz = p.querySelector('.lev-viz');
+        const tl = gsap.timeline({ paused: true })
+          .fromTo(viz, { scale: 0.82, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: 'back.out(1.6)' })
+          .fromTo(txt, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, 0.15);
+        // root = viewport; the carousel's overflow clipping is taken into account, so this fires on swipe and on vertical scroll
+        new IntersectionObserver(([e]) => {
+          if (e.intersectionRatio >= 0.55) { if (!tl.isActive() && tl.progress() < 1) tl.play(); }
+          else if (!e.isIntersecting) tl.pause(0);
+        }, { threshold: [0, 0.55] }).observe(p);
+      });
+    }
+  }
+  // ticker readout
+  const ticker = $('.ticker');
+  if (ticker && !reduced) setInterval(() => { ticker.textContent = 990 + Math.round(Math.random() * 20); }, 160);
+
+  /* ---------- 4. voice demo ---------- */
+  (function initVoice() {
+    const sec = $('#voice');
+    const canvas = $('.voice-wave', sec), ctx = canvas.getContext('2d');
+    const orb = $('.voice-orb', sec), btn = $('.say-btn', sec), status = $('.voice-status span', sec);
+    const userB = $('.bubble--user', sec), orbiB = $('.bubble--orbi', sec), emoTag = $('.emo-tag', sec), live = $('#voice-live');
+    const scnBtns = $$('.scn', sec), emos = $$('.emo', sec);
+    const scenarios = [
+      { whisper: false, emotion: 'Радость' },
+      { whisper: true, emotion: 'Забота' },
+      { whisper: false, emotion: 'Воодушевление' }
+    ];
+    status.textContent = tr('ready');
+    i18nHooks.push(() => { if (!running) { status.textContent = tr('ready'); userB.textContent = ''; orbiB.textContent = ''; emoTag.textContent = ''; } });
+    let cur = 0, running = false, amp = 0.05, target = 0.05, speaker = 'idle', visible = false, t = 0, raf = 0;
+    scnBtns.forEach((b, i) => b.addEventListener('click', () => {
+      if (running) return;
+      cur = i;
+      scnBtns.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+    }));
+    function resize() {
+      const r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, r.width * d); canvas.height = Math.max(1, r.height * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    resize(); window.addEventListener('resize', resize);
+    function draw() {
+      if (!visible) { raf = 0; return; }
+      t += 0.016;
+      let tg = target;
+      if (speaker === 'user' || speaker === 'orbi') tg = target * (0.5 + 0.5 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 2.9 + 1)));
+      amp = lerp(amp, tg, 0.12);
+      const w = canvas.clientWidth, h = canvas.clientHeight, mid = h / 2;
+      ctx.clearRect(0, 0, w, h);
+      const layers = speaker === 'user'
+        ? [['rgba(11,26,46,.38)', 1, 0], ['rgba(11,26,46,.16)', 0.6, 1.7]]
+        : [['rgba(77,178,255,.95)', 1, 0], ['rgba(28,111,214,.45)', 0.7, 1.3], ['rgba(143,208,255,.7)', 0.5, 2.6]];
+      layers.forEach(([col, k, ph]) => {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const nx = x / w, env = Math.pow(Math.sin(Math.PI * nx), 2);
+          const y = mid + Math.sin(nx * 14 + t * 4 + ph) * Math.sin(nx * 5 - t * 2 + ph) * env * amp * h * 0.45 * k;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+      });
+      orb.style.transform = `scale(${1 + amp * 0.14})`;
+      raf = reduced ? 0 : requestAnimationFrame(draw);
+    }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(draw); }).observe(sec);
+    async function type(el, text, speed) {
+      el.textContent = '';
+      if (reduced) { el.textContent = text; return; }
+      for (const ch of text) { el.textContent += ch; await wait(speed); }
+    }
+    btn.addEventListener('click', async () => {
+      if (running) return;
+      running = true; btn.disabled = true;
+      const s = Object.assign({}, scenarios[cur], tr('scenarios')[cur]);
+      userB.textContent = ''; orbiB.textContent = ''; emoTag.textContent = '';
+      emos.forEach((e) => e.classList.remove('is-active'));
+      sec.classList.toggle('is-whisper', s.whisper);
+      status.textContent = s.whisper ? tr('whisperHear') : tr('listening');
+      speaker = 'user'; target = s.whisper ? 0.22 : 0.8;
+      if (reduced) requestAnimationFrame(draw);
+      await type(userB, s.user, 42);
+      speaker = 'think'; target = 0.08; status.textContent = tr('thinking');
+      await wait(650);
+      emos.forEach((e) => e.classList.toggle('is-active', e.dataset.emo === s.emotion));
+      const chip = emos.find((e) => e.dataset.emo === s.emotion);
+      emoTag.textContent = tr('emotion') + (chip ? chip.textContent : s.emotion);
+      speaker = 'orbi'; target = s.whisper ? 0.3 : 0.9; status.textContent = s.whisper ? tr('answeringWhisper') : tr('answering');
+      await type(orbiB, s.reply, 26);
+      live.textContent = `${tr('you')}: ${s.user}. ${emoTag.textContent}. ${s.reply}`;
+      speaker = 'idle'; target = 0.05; status.textContent = tr('ready');
+      running = false; btn.disabled = false;
+    });
+  })();
+
+  /* ---------- 5. aura ring ---------- */
+  (function initAura() {
+    const sec = $('#aura');
+    const states = $$('.aura-state', sec), dots = $$('.aura-dots i', sec);
+    const P = [
+      { '--bg': '#FFF3EA', '--ring': '#FF9F66', '--ring2': '#FFD3B0', '--fg': '#2A1A10', '--fg2': '#7A5A48' },
+      { '--bg': '#EAF6FF', '--ring': '#4DB2FF', '--ring2': '#A9DCFF', '--fg': '#0B1A2E', '--fg2': '#4B5D75' },
+      { '--bg': '#FFEEF3', '--ring': '#FF6F91', '--ring2': '#C9A2FF', '--fg': '#2B1020', '--fg2': '#7A4F62' },
+      { '--bg': '#0F1630', '--ring': '#7484FF', '--ring2': '#3A49A8', '--fg': '#F2F5FF', '--fg2': '#A9B3D6' }
+    ];
+    const setVars = (i) => Object.entries(P[i]).forEach(([k, v]) => sec.style.setProperty(k, v));
+    setVars(0);
+    if (animDesk) {
+      gsap.set(states.slice(1), { autoAlpha: 0, y: 30 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=300%', pin: true, scrub: 1,
+        onUpdate: (s) => { const idx = Math.round(s.progress * 3); dots.forEach((d, j) => d.classList.toggle('on', j === idx)); } } });
+      tl.to('.aura-ring', { rotate: 200, duration: 3, ease: 'none' }, 0);
+      for (let i = 1; i < 4; i++) {
+        const at = i - 1;
+        tl.to(sec, { ...P[i], duration: 1, ease: 'none' }, at)
+          .to(states[i - 1], { autoAlpha: 0, y: -30, duration: 0.35 }, at + 0.3)
+          .to(states[i], { autoAlpha: 1, y: 0, duration: 0.35 }, at + 0.55);
+      }
+    } else if (animMob) {
+      gsap.set(states.slice(1), { autoAlpha: 0, y: 24 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=200%', pin: true, scrub: 0.6, anticipatePin: 1,
+        onUpdate: (s) => { const idx = Math.round(s.progress * 3); dots.forEach((d, j) => d.classList.toggle('on', j === idx)); } } });
+      tl.to($('.aura-ring', sec), { rotate: 200, duration: 3, ease: 'none' }, 0);
+      for (let i = 1; i < 4; i++) {
+        const at = i - 1;
+        tl.to(sec, { ...P[i], duration: 1, ease: 'none' }, at)
+          .to(states[i - 1], { autoAlpha: 0, y: -24, duration: 0.35 }, at + 0.3)
+          .to(states[i], { autoAlpha: 1, y: 0, duration: 0.35 }, at + 0.55);
+      }
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setVars(states.indexOf(e.target)); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      states.forEach((s) => io.observe(s));
+    }
+  })();
+
+  /* ---------- 6. spatial 360 ---------- */
+  (function initSound() {
+    const sec = $('#sound'), stage = $('.sound-stage', sec), beam = $('.beam', sec);
+    const items = $$('.spk-btn', sec), dots = $$('.spk', sec);
+    const angles = [180, 0, -140, -40, 90];
+    const act = (i) => {
+      stage.classList.toggle('has-active', i >= 0);
+      dots.forEach((d) => d.classList.toggle('is-active', +d.dataset.spk === i));
+      items.forEach((b) => b.classList.toggle('is-active', +b.dataset.spk === i));
+      if (i >= 0) beam.style.setProperty('--a', angles[i] + 'deg');
+    };
+    [...items, ...dots].forEach((el) => {
+      const i = +el.dataset.spk;
+      el.addEventListener('pointerenter', () => act(i));
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') act(-1); });
+      el.addEventListener('focus', () => act(i));
+      el.addEventListener('blur', () => act(-1));
+      el.addEventListener('click', () => act(i));
+    });
+  })();
+
+  /* ---------- 7. sphere of silence ---------- */
+  (function initSilence() {
+    const sec = $('#silence'), canvas = $('.silence-canvas', sec), ctx = canvas.getContext('2d');
+    const tags = $$('.noise-tag', sec), dbEl = $('#db');
+    const N = isDesktop ? 520 : 220, pts = [];
+    let W = 1, H = 1;
+    for (let i = 0; i < N; i++) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+      pts.push({ x: s * Math.cos(th), y: u, z: s * Math.sin(th), r: Math.random() * 1.5 + 0.6, ph: Math.random() * 6.28, sx: 0, sy: 0 });
+    }
+    function resize() {
+      const r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      pts.forEach((p) => { p.sx = Math.random() * W; p.sy = Math.random() * H; });
+      if (reduced) draw();
+    }
+    let prog = anim ? 0 : 1, visible = false, rot = 0, t = 0, raf = 0;
+    function setProg(p) {
+      prog = p;
+      tags.forEach((tg) => { tg.style.opacity = String(1 - p); tg.style.filter = `blur(${(p * 8).toFixed(1)}px)`; });
+      sec.style.setProperty('--dim', p.toFixed(3));
+      dbEl.textContent = Math.round(lerp(68, 24, p));
+    }
+    function draw() {
+      t += 0.016; if (!reduced) rot += 0.004;
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.36;
+      const e = prog < 0.5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2;
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      if (e > 0.6) {
+        const g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.25);
+        g.addColorStop(0, 'rgba(143,208,255,0)'); g.addColorStop(0.75, `rgba(143,208,255,${0.28 * (e - 0.6) / 0.4})`); g.addColorStop(1, 'rgba(143,208,255,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
+      for (const p of pts) {
+        const x = p.x * cr - p.z * sr, z = p.x * sr + p.z * cr;
+        const depth = (z + 1) / 2;
+        const tx = cx + x * R, ty = cy + p.y * R;
+        const wob = (1 - e) * 18;
+        const px = lerp(p.sx, tx, e) + Math.sin(t * 1.6 + p.ph) * wob;
+        const py = lerp(p.sy, ty, e) + Math.cos(t * 1.3 + p.ph) * wob;
+        ctx.globalAlpha = 0.25 + 0.75 * depth;
+        ctx.fillStyle = depth > 0.5 ? '#3AA4FA' : '#8FD0FF';
+        ctx.beginPath(); ctx.arc(px, py, p.r * (0.7 + 0.6 * depth), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      raf = (visible && !reduced) ? requestAnimationFrame(draw) : 0;
+    }
+    resize(); window.addEventListener('resize', resize);
+    setProg(prog);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(draw); }).observe(sec);
+    if (anim) ScrollTrigger.create({ trigger: sec, start: 'top 75%', end: 'center 45%', scrub: true, onUpdate: (s) => setProg(s.progress) });
+  })();
+
+  /* ---------- 8. privacy toggle ---------- */
+  (function initPrivacy() {
+    const sec = $('#privacy'), sw = $('.mic-switch', sec), st = $('.mic-status', sec);
+    const setStatus = () => { st.textContent = sw.getAttribute('aria-checked') === 'true' ? tr('micOn') : tr('micOff'); };
+    setStatus(); i18nHooks.push(setStatus);
+    sw.addEventListener('click', () => {
+      const on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      sec.classList.toggle('mic-off', !on);
+      st.textContent = on ? tr('micOn') : tr('micOff');
+      if (anim) gsap.fromTo('.mic-ui .device', { scale: 0.96 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    });
+  })();
+
+  /* ---------- 10. pricing ---------- */
+  (function initPricing() {
+    const sec = $('#pricing'), nums = $$('.price__num', sec), olds = $$('.price__old', sec);
+    const opts = $$('.billing button', sec), plans = $$('.plan', sec), glider = $('.glider', sec), grid = $('.pricing-grid', sec);
+    const fmt = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ');
+    nums.forEach((el) => {
+      const s = fmt(+el.dataset.pre);
+      el.textContent = '';
+      const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = s; el.appendChild(sr);
+      for (const ch of s) {
+        if (/\d/.test(ch)) {
+          const d = document.createElement('span'); d.className = 'digit'; d.setAttribute('aria-hidden', 'true');
+          const strip = document.createElement('span'); strip.className = 'digit__strip';
+          for (let k = 0; k < 10; k++) { const n = document.createElement('span'); n.textContent = k; strip.appendChild(n); }
+          strip.style.transform = `translateY(-${ch}em)`;
+          d.appendChild(strip); el.appendChild(d);
+        } else {
+          const sp = document.createElement('span'); sp.className = 'sep'; sp.setAttribute('aria-hidden', 'true'); el.appendChild(sp);
+        }
+      }
+    });
+    function setMode(pre) {
+      nums.forEach((el) => {
+        const s = fmt(+(pre ? el.dataset.pre : el.dataset.full)), digits = s.replace(/\D/g, '');
+        $$('.digit__strip', el).forEach((strip, i) => {
+          strip.style.transitionDelay = (i * 70) + 'ms';
+          strip.style.transform = `translateY(-${digits[i]}em)`;
+        });
+        $('.sr-only', el).textContent = s;
+      });
+      olds.forEach((o) => o.classList.toggle('is-hidden', !pre));
+      opts.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.mode === 'pre') === pre)));
+      if (anim) gsap.fromTo(plans, { scaleY: 0.96, scaleX: 1.02 }, { scaleY: 1, scaleX: 1, duration: 0.9, ease: 'elastic.out(1, 0.45)', stagger: 0.06, clearProps: 'scale' });
+    }
+    opts.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode === 'pre')));
+
+    let sel = plans.findIndex((p) => p.classList.contains('is-selected'));
+    plans.forEach((p, i) => p.addEventListener('click', () => {
+      sel = i; plans.forEach((q, j) => q.classList.toggle('is-selected', j === i));
+    }));
+    if (glider && isDesktop && anim) {
+      html.classList.add('has-glider');
+      glider.style.opacity = '1';
+      const moveTo = (p, instant) => {
+        const g = grid.getBoundingClientRect(), r = p.getBoundingClientRect();
+        gsap.to(glider, { x: r.left - g.left, y: r.top - g.top, width: r.width, height: r.height, duration: instant ? 0 : 0.75, ease: 'expo.out', overwrite: 'auto' });
+        if (!instant) gsap.fromTo(glider, { borderRadius: '70px' }, { borderRadius: '30px', duration: 0.9, ease: 'power2.out' });
+      };
+      plans.forEach((p) => { p.addEventListener('pointerenter', () => moveTo(p)); p.addEventListener('focusin', () => moveTo(p)); });
+      grid.addEventListener('pointerleave', () => moveTo(plans[sel]));
+      plans.forEach((p, i) => p.addEventListener('click', () => moveTo(plans[i])));
+      const place = () => moveTo(plans[sel], true);
+      window.addEventListener('resize', place);
+      if (hasGSAP) ScrollTrigger.create({ trigger: grid, start: 'top 80%', once: true, onEnter: () => setTimeout(place, 1200) });
+      requestAnimationFrame(place);
+    }
+    if (narrow && grid) {   // swipe carousel: starts centred on Pro, dots underneath
+      const off = (p) => p.offsetLeft - (grid.clientWidth - p.offsetWidth) / 2;
+      const centre = () => { const p = plans[sel] || plans[1]; if (p) grid.scrollLeft = off(p); };
+      const dotsBox = document.createElement('div');
+      dotsBox.className = 'plan-dots';
+      const pdots = plans.map((p, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', (p.querySelector('h3') || {}).textContent || String(i + 1));
+        b.addEventListener('click', () => grid.scrollTo({ left: off(p), behavior: reduced ? 'auto' : 'smooth' }));
+        dotsBox.appendChild(b);
+        return b;
+      });
+      grid.after(dotsBox);
+      const sync = () => {
+        const mid = grid.scrollLeft + grid.clientWidth / 2;
+        let best = 0, bd = Infinity;
+        plans.forEach((p, i) => { const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        pdots.forEach((d, i) => d.setAttribute('aria-current', String(i === best)));
+      };
+      grid.addEventListener('scroll', sync, { passive: true });
+      centre(); sync();
+      requestAnimationFrame(() => { centre(); sync(); });
+      window.addEventListener('load', () => { centre(); sync(); }, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { centre(); sync(); });
+    }
+  })();
+
+  /* ---------- 11. reviews marquee clone ---------- */
+  if (!narrow) $$('.marquee__track').forEach((tr) => {   // phones get a swipe row instead of an endless loop
+    Array.from(tr.children).forEach((c) => { const cl = c.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); tr.appendChild(cl); });
+  });
+
+  /* ---------- 12. FAQ accordion ---------- */
+  let refreshT = 0;
+  const softRefresh = () => { if (!hasGSAP) return; clearTimeout(refreshT); refreshT = setTimeout(() => ScrollTrigger.refresh(), 120); };
+  $$('details.faq').forEach((d) => {
+    const sum = d.querySelector('summary'), body = d.querySelector('.faq__body');
+    if (d.open) d.classList.add('is-open');
+    sum.addEventListener('click', (e) => {
+      if (!anim) { requestAnimationFrame(() => d.classList.toggle('is-open', d.open)); return; }
+      e.preventDefault();
+      if (d.classList.contains('is-open')) {
+        d.classList.remove('is-open');
+        gsap.fromTo(body, { height: body.offsetHeight }, { height: 0, duration: 0.45, ease: 'power3.inOut', onComplete: () => { d.open = false; body.style.height = ''; softRefresh(); } });
+      } else {
+        d.open = true; d.classList.add('is-open');
+        gsap.fromTo(body, { height: 0 }, { height: body.scrollHeight, duration: 0.55, ease: 'power3.out', onComplete: () => { body.style.height = 'auto'; softRefresh(); } });
+        gsap.fromTo(body.firstElementChild, { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, delay: 0.1 });
+      }
+    });
+  });
+
+  /* ---------- 13. final CTA ---------- */
+  (function initOrder() {
+    const sec = $('#order'), orb = $('.order-orb', sec), card = $('.order-card', sec);
+    if (animDesk) {
+      gsap.set(card, { autoAlpha: 0, y: 90 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=150%', pin: true, scrub: 1 } });
+      orderST = tl.scrollTrigger;
+      tl.fromTo(orb, { scale: 0.6 }, { scale: 3.4, duration: 1, ease: 'power2.in' })
+        .to(orb, { autoAlpha: 0, duration: 0.3 }, '-=0.3')
+        .to(card, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.15');
+    } else if (animMob) {
+      // no pin on phones (the form + keyboard must not jump): the orb floats up, then the card rises
+      gsap.fromTo(orb, { y: 150, scale: 0.5, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, ease: 'power2.out',
+        scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top 20%', scrub: 0.6 } });
+      gsap.fromTo(card, { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: card, start: 'top 98%', end: 'top 62%', scrub: 0.6 } });
+    }
+    const form = $('.form', sec), success = $('.success', sec);
+    let sent = null;
+    const fillSuccess = () => { if (!sent) return; $('.success-name', sec).textContent = sent.name ? ', ' + sent.name : ''; $('.success-model', sec).textContent = sent.model; };
+    i18nHooks.push(fillSuccess);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const name = $('#f-name').value.trim();
+      const model = (form.querySelector('input[name="model"]:checked') || {}).value || 'ORBI Pro';
+      sent = { name, model }; fillSuccess();
+      card.classList.add('is-sent');
+      success.focus({ preventScroll: true });
+      if (anim) { gsap.from(success, { y: 20, opacity: 0, duration: 0.6 }); confetti(card); }
+    });
+  })();
+
+  function confetti(origin) {
+    const c = $('#confetti'), ctx = c.getContext('2d');
+    const d = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+    c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const cols = ['#4DB2FF', '#8FD0FF', '#1C6FD6', '#D6EEFF', '#FFFFFF', '#B8E2FF'];
+    const r = origin.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height * 0.3;
+    const parts = Array.from({ length: 180 }, () => {
+      const a = Math.random() * Math.PI * 2, sp = 5 + Math.random() * 11;
+      return { x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 7, w: 6 + Math.random() * 6, h: 8 + Math.random() * 10,
+        rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, col: cols[(Math.random() * cols.length) | 0] };
+    });
+    const start = performance.now();
+    (function tick(now) {
+      const el = now - start;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = Math.max(0, 1 - el / 3200);
+      for (const p of parts) {
+        p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        const hh = p.h * Math.abs(Math.cos(p.rot * 2)) + 1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -hh / 2, p.w, hh);
+        if (p.col === '#FFFFFF') { ctx.strokeStyle = 'rgba(77,178,255,.6)'; ctx.lineWidth = 1; ctx.strokeRect(-p.w / 2, -hh / 2, p.w, hh); }
+        ctx.restore();
+      }
+      if (el < 3300) requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
+    })(start);
+  }
+
+  /* ---------- 14. footer liquid ---------- */
+  (function initLiquid() {
+    const svg = $('.footer-logo'), disp = $('#disp'), turb = $('#turb'), grad = $('#footGrad');
+    if (!svg || reduced || !fine) return;
+    let lx = 0, ly = 0, vel = 0, cur = 0, raf = 0, tt = 0;
+    function loop() {
+      tt += 0.02; vel *= 0.93; cur = lerp(cur, vel, 0.15);
+      disp.setAttribute('scale', cur.toFixed(2));
+      turb.setAttribute('baseFrequency', `${(0.012 + Math.sin(tt) * 0.004).toFixed(4)} ${(0.02 + Math.cos(tt * 0.8) * 0.006).toFixed(4)}`);
+      if (cur > 0.2 || vel > 0.2) raf = requestAnimationFrame(loop);
+      else { raf = 0; disp.setAttribute('scale', '0'); }
+    }
+    svg.addEventListener('pointermove', (e) => {
+      const r = svg.getBoundingClientRect();
+      grad.setAttribute('cx', ((e.clientX - r.left) / r.width * 1000).toFixed(1));
+      grad.setAttribute('cy', ((e.clientY - r.top) / r.height * 250).toFixed(1));
+      const dd = Math.hypot(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY;
+      vel = Math.min(70, vel + dd * 0.8);
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+  })();
+
+  /* ---------- language switch ---------- */
+  let switching = false;
+  function setLang(l) {
+    if (l === lang || switching) return;
+    switching = true;
+    try { localStorage.setItem('orbi-lang', l); } catch (e) {}
+    const swap = () => {
+      applyLang(l);
+      switching = false;
+      window.dispatchEvent(new Event('resize'));
+      if (hasGSAP) ScrollTrigger.refresh();
+    };
+    if (anim) {
+      $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+      html.lang = l;   // moves the pill right away
+      gsap.timeline()
+        .set(curtain, { visibility: 'visible', yPercent: 100 })
+        .to(curtain, { yPercent: 0, duration: 0.45, ease: 'power3.in' })
+        .add(swap)
+        .to(curtain, { yPercent: -100, duration: 0.65, ease: 'power3.out', delay: 0.1 })
+        .set(curtain, { visibility: 'hidden' });
+    } else swap();
+  }
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  /* ---------- reveals & counters ---------- */
+  if (anim) {
+    $$('[data-reveal]').forEach((el) => {
+      gsap.from(el, { y: 50, autoAlpha: 0, duration: 1.1, ease: 'power3.out', delay: parseFloat(el.dataset.reveal) || 0,
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+    $$('[data-count]').forEach((el) => {
+      const end = parseFloat(el.dataset.count);
+      el.textContent = '0';
+      const inHero = !!el.closest('#hero');
+      const run = () => { const o = { v: 0 }; gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', delay: inHero ? 1.1 : 0, onUpdate: () => { el.textContent = Math.round(o.v); } }); };
+      if (inHero) run();
+      else ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: run });
+    });
+    ScrollTrigger.sort();
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+
+  /* ---------- 1. hero WebGL orb (desktop only) ---------- */
+  const VS = `
+    uniform float uTime;
+    varying vec3 vN; varying vec3 vV; varying vec3 vP;
+    void main(){
+      vec3 p = position;
+      p += normal * (sin(p.y*5.0 + uTime*1.4)*0.008 + sin(p.x*4.0 - uTime)*0.006);
+      vP = p;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      vV = -mv.xyz;
+      vN = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const FS = `
+    uniform float uTime; uniform float uHover; uniform float uRim;
+    uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uRimCol; uniform vec3 uRing;
+    varying vec3 vN; varying vec3 vV; varying vec3 vP;
+    void main(){
+      vec3 n = normalize(vN); vec3 v = normalize(vV);
+      float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.4);
+      float h = clamp(n.y*0.5 + 0.55, 0.0, 1.0);
+      vec3 base = mix(uColB, uColA, smoothstep(0.05, 0.95, h));
+      float b = sin(vP.x*2.2 + vP.y*3.1 + uTime*0.5 + sin(vP.z*2.7 + uTime*0.35)*1.6);
+      vec3 irid = 0.5 + 0.5*cos(6.28318*(vec3(0.0, 0.12, 0.28) + b*0.12 + fres*0.6));
+      base = mix(base, base*(0.78 + 0.4*irid), 0.35);
+      vec3 L = normalize(vec3(-0.45, 0.85, 0.55));
+      float diff = clamp(dot(n, L), 0.0, 1.0)*0.26 + 0.8;
+      float spec = pow(clamp(dot(reflect(-L, n), v), 0.0, 1.0), 48.0);
+      vec3 col = base*diff + spec*0.85;
+      col = mix(col, uRimCol, fres*(uRim*0.55 + uHover*0.3));
+      col += uRing * pow(clamp(-n.y, 0.0, 1.0), 3.0) * (0.35 + uHover*0.3);
+      col += vec3(1.0) * pow(fres, 6.0) * 0.25;
+      gl_FragColor = vec4(col, 1.0);
+    }`;
+
+  function loadScript(src) {
+    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  const hasWebGL = () => {
+    try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }
+    catch (e) { return false; }
+  };
+  if ((isDesktop || hasWebGL()) && !reduced) {
+    const start = () => loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(initHeroGL).catch(() => {});
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+    if (document.readyState === 'complete') idle(start); else window.addEventListener('load', () => idle(start), { once: true });
+  }
+
+  function initHeroGL() {
+    const THREE = window.THREE;
+    if (!THREE) return;
+    const canvas = $('#orb-canvas'), box = $('.hero-visual');
+    let renderer;
+    try {
+      renderer = mob
+        ? new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'default' })
+        : new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    }
+    catch (e) { return; }   // CSS orb stays as the fallback
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mob ? 1.5 : 1.75));
+    const SEG = mob ? { sph: 64, cyl: 48, torR: 10, torT: 96 } : { sph: 128, cyl: 96, torR: 16, torT: 160 };
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    camera.position.set(0, 1.1, 8.4);
+    camera.lookAt(0, -0.2, 0);
+
+    const uniforms = {
+      uTime: { value: 0 }, uHover: { value: 0 }, uRim: { value: 0.9 },
+      uColA: { value: new THREE.Color('#FFFFFF') }, uColB: { value: new THREE.Color('#7CC4FF') },
+      uRimCol: { value: new THREE.Color('#2E9BFF') }, uRing: { value: new THREE.Color('#4DB2FF') }
+    };
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(1, SEG.sph, SEG.sph), new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader: FS }));
+    const orbGroup = new THREE.Group(); orbGroup.add(orb); orbGroup.position.y = 0.35; scene.add(orbGroup);
+
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.25, 0.34, SEG.cyl), new THREE.MeshStandardMaterial({ color: 0xf3f7fb, roughness: 0.38, metalness: 0.05 }));
+    base.position.y = -1.55; scene.add(base);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.03, SEG.torR, SEG.torT), new THREE.MeshBasicMaterial({ color: 0x4db2ff }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = -1.372; scene.add(ring);
+
+    function radialTex(stops) {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      stops.forEach(([o, col]) => gr.addColorStop(o, col));
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({
+      map: radialTex([[0, 'rgba(77,178,255,0)'], [0.42, 'rgba(77,178,255,0)'], [0.51, 'rgba(77,178,255,.6)'], [0.62, 'rgba(143,208,255,.2)'], [1, 'rgba(143,208,255,0)']]),
+      transparent: true, depthWrite: false }));
+    glow.rotation.x = -Math.PI / 2; glow.position.y = -1.374; scene.add(glow);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), new THREE.MeshBasicMaterial({
+      map: radialTex([[0, 'rgba(20,70,140,.38)'], [1, 'rgba(20,70,140,0)']]), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.376; scene.add(shadow);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xbfdfff, 0.95));
+    const dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(-3, 5, 4); scene.add(dl);
+
+    let mx = 0, my = 0, tx = 0, ty = 0, hover = 0, hoverT = 0;
+    let gx = 0, gy = 0, gyro = false, g0 = null;
+    if (!mob) {
+      window.addEventListener('pointermove', (e) => {
+        const r = box.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hoverT = Math.hypot(tx, ty * 0.9) < 0.6 ? 1 : 0;
+      }, { passive: true });
+    } else if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      // gyro tilt only where it works without a permission prompt (Android); iOS keeps the auto sway
+      window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma == null || e.beta == null) return;
+        if (!g0) g0 = { b: e.beta, g: e.gamma };
+        gyro = true;
+        gx = clamp((e.gamma - g0.g) / 25, -1, 1);
+        gy = clamp((e.beta - g0.b) / 25, -1, 1);
+      }, { passive: true });
+    }
+
+    function resize() {
+      const r = box.getBoundingClientRect();
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / Math.max(1, r.height);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(box); else window.addEventListener('resize', resize);
+
+    let visible = true, raf = 0;
+    const clock = new THREE.Clock();
+    function loop() {
+      if (!visible || document.hidden) { raf = 0; return; }
+      const t = clock.getElapsedTime();
+      if (mob) {   // gentle automatic sway (+ gyro tilt when available) instead of the cursor
+        tx = Math.sin(t * 0.55) * 0.55 + gx * 0.9;
+        ty = Math.sin(t * 0.37 + 1.3) * 0.35 + gy * 0.7;
+        hoverT = 0.35 + 0.35 * Math.sin(t * 0.8);
+      }
+      mx = lerp(mx, clamp(tx, -1.5, 1.5), 0.06);
+      my = lerp(my, clamp(ty, -1.5, 1.5), 0.06);
+      hover = lerp(hover, hoverT, 0.05);
+      uniforms.uTime.value = t; uniforms.uHover.value = hover;
+      const fy = Math.sin(t * 1.1) * 0.09;
+      orbGroup.position.set(mx * 0.14, 0.35 + fy - my * 0.05, 0);
+      orbGroup.rotation.z = -mx * 0.06;
+      orb.rotation.y = t * 0.25 + mx * 0.6;
+      orb.rotation.x = my * 0.35;
+      shadow.scale.setScalar(1 - fy * 1.6);
+      shadow.material.opacity = 0.85 - fy * 1.5;
+      glow.material.opacity = 0.75 + Math.sin(t * 2) * 0.15 + hover * 0.25;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(box);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
+    // context lost (memory pressure on phones) → stop and show the CSS orb again
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); visible = false; cancelAnimationFrame(raf); raf = 0; html.classList.remove('webgl-ready'); });
+    canvas.addEventListener('webglcontextrestored', () => { visible = true; html.classList.add('webgl-ready'); if (!raf) raf = requestAnimationFrame(loop); });
+    raf = requestAnimationFrame(loop);
+    html.classList.add('webgl-ready');
+  }
+})();
+</script>
+</body>
+</html>
