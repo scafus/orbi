@@ -333,6 +333,9 @@ html:not(.has-glider) .plan--featured{border:1.5px solid var(--sky);box-shadow:0
 .digit__strip>span{display:block;height:1em;line-height:1em;text-align:center}
 .sep{display:inline-block;width:.22em}
 .price__cur{font-size:.55em;color:var(--ink-2)}
+.price__usd{display:none;font-size:.55em;color:var(--ink-2);margin-right:-4px}
+html[lang="en"] .price__usd{display:inline}
+html[lang="en"] .price__cur{display:none}
 .price__old{display:flex;gap:10px;align-items:center;color:var(--ink-3);font-size:15px;min-height:24px;transition:opacity .4s}
 .price__old.is-hidden{opacity:0}
 .price__old em{font-style:normal;padding:3px 8px;border-radius:999px;background:#FFE7EA;color:#D23C55;font-weight:800;font-size:12px}
@@ -357,7 +360,6 @@ html:not(.js) .marquee{overflow-x:auto}
 .who{display:flex;align-items:center;gap:12px;font-size:14px}
 .who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sky-2),var(--deep))}
 .who span{color:var(--ink-3);display:block;font-size:13px}
-.note{margin-top:22px;font-size:13px;color:var(--ink-3)}
 
 /* ---------- faq ---------- */
 #faq{background:linear-gradient(180deg,#F7FBFF,#EEF6FF)}
@@ -501,7 +503,6 @@ footer{padding:80px 0 34px;background:linear-gradient(180deg,#F3F9FF,#E1F0FF);ov
   .js .marquee__track{animation:none;padding:0 8px 0 20px}
   .review{width:min(300px,78vw);padding:18px;margin-right:12px;scroll-snap-align:start;scroll-margin-left:20px}
   .review p{font-size:14.5px;margin:8px 0 12px}
-  .note{margin-top:14px}
   .faq-list{margin-top:24px}
   .faq summary{padding:18px 2px;font-size:16px}
   .plus{width:32px;height:32px}
@@ -932,7 +933,7 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
       <article class="plan" data-reveal>
         <div class="plan-head"><h3>ORBI</h3><span class="badge">База</span></div>
         <p class="sub">Левитирующая колонка с голосом «Орби» для одной комнаты.</p>
-        <div><p class="price"><span class="price__num" data-full="14990" data-pre="10493">10 493</span><span class="price__cur">₽</span></p>
+        <div><p class="price"><span class="price__usd">$</span><span class="price__num" data-full="14990" data-pre="10493" data-usd-full="149" data-usd-pre="105">10 493</span><span class="price__cur">₽</span></p>
         <p class="price__old"><s>14 990 ₽</s><em>−30%</em></p></div>
         <ul>
           <li>Левитация MagLev 15 мм</li>
@@ -947,7 +948,7 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
       <article class="plan plan--featured is-selected" data-reveal="0.08">
         <div class="plan-head"><h3>ORBI Pro</h3><span class="badge badge--hot">Хит</span></div>
         <p class="sub">Всё из ORBI плюс тишина, хаб Zigbee и премиальная отделка.</p>
-        <div><p class="price"><span class="price__num" data-full="19990" data-pre="13993">13 993</span><span class="price__cur">₽</span></p>
+        <div><p class="price"><span class="price__usd">$</span><span class="price__num" data-full="19990" data-pre="13993" data-usd-full="199" data-usd-pre="139">13 993</span><span class="price__cur">₽</span></p>
         <p class="price__old"><s>19 990 ₽</s><em>−30%</em></p></div>
         <ul>
           <li>Всё из ORBI</li>
@@ -961,7 +962,7 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
       <article class="plan" data-reveal="0.16">
         <div class="plan-head"><h3>ORBI Duo</h3><span class="badge">Выгодно</span></div>
         <p class="sub">Две ORBI Pro для стереопары или звука по всему дому.</p>
-        <div><p class="price"><span class="price__num" data-full="34990" data-pre="24493">24 493</span><span class="price__cur">₽</span></p>
+        <div><p class="price"><span class="price__usd">$</span><span class="price__num" data-full="34990" data-pre="24493" data-usd-full="349" data-usd-pre="245">24 493</span><span class="price__cur">₽</span></p>
         <p class="price__old"><s>34 990 ₽</s><em>−30%</em></p></div>
         <ul>
           <li>2 × ORBI Pro</li>
@@ -998,7 +999,6 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
       <figure class="review"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Боялся, что орб упадёт. Задеваю его рукой — он качнётся и возвращается на место.</p><figcaption class="who"><i>И</i><div>Игорь П.<span>Минск</span></div></figcaption></figure>
     </div>
   </div>
-  <p class="note center">* Отзывы — пример для макета, замените реальными.</p>
 </section>
 
 <!-- 12. FAQ -->
@@ -1238,7 +1238,6 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
       '<i>M</i><div>Marina L.<span>Saint Petersburg</span></div>', '<i>D</i><div>Denis O.<span>Yekaterinburg</span></div>']],
     ['.marquee--rev .who', ['<i>O</i><div>Olga S.<span>Novosibirsk</span></div>', '<i>A</i><div>Artyom V.<span>Krasnodar</span></div>',
       '<i>K</i><div>Ksenia D.<span>Samara</span></div>', '<i>I</i><div>Igor P.<span>Minsk</span></div>']],
-    ['#reviews .note', ['* Reviews are placeholders for the mockup — replace them with real ones.']],
     ['#faq .eyebrow', ['FAQ']],
     ['#faq .h2', ['Frequently asked <em>questions</em>']],
     ['.faq summary', [
@@ -1813,8 +1812,13 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
     const sec = $('#pricing'), nums = $$('.price__num', sec), olds = $$('.price__old', sec);
     const opts = $$('.billing button', sec), plans = $$('.plan', sec), glider = $('.glider', sec), grid = $('.pricing-grid', sec);
     const fmt = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ');
-    nums.forEach((el) => {
-      const s = fmt(+el.dataset.pre);
+    // RU: rubles; EN: dollars (~100 ₽ = $1, rounded), the $ sign sits before the number
+    let isPre = true;
+    const val = (el, pre) => lang === 'en' ? String(+(pre ? el.dataset.usdPre : el.dataset.usdFull)) : fmt(+(pre ? el.dataset.pre : el.dataset.full));
+    const oldRu = olds.map((o) => o.querySelector('s').textContent);
+    const setOld = () => olds.forEach((o, i) => { o.querySelector('s').textContent = lang === 'en' ? '$' + nums[i].dataset.usdFull : oldRu[i]; });
+    const build = () => nums.forEach((el) => {
+      const s = val(el, isPre);
       el.textContent = '';
       const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = s; el.appendChild(sr);
       for (const ch of s) {
@@ -1829,9 +1833,12 @@ html.anim-mob,.anim-mob body{overflow-x:hidden;overflow-x:clip}
         }
       }
     });
+    build(); setOld();
+    i18nHooks.push(() => { build(); setOld(); });   // digit count differs between ₽ and $, so rebuild the strips
     function setMode(pre) {
+      isPre = pre;
       nums.forEach((el) => {
-        const s = fmt(+(pre ? el.dataset.pre : el.dataset.full)), digits = s.replace(/\D/g, '');
+        const s = val(el, pre), digits = s.replace(/\D/g, '');
         $$('.digit__strip', el).forEach((strip, i) => {
           strip.style.transitionDelay = (i * 70) + 'ms';
           strip.style.transform = `translateY(-${digits[i]}em)`;
